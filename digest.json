@@ -58,6 +58,28 @@
     {
       "date": "2026-12-01",
       "end": "",
+      "time": "9:00",
+      "title": "Встреча с Святейшим Патриархом Московским и всея Руси",
+      "title_en": "",
+      "org_en": "",
+      "place_en": "",
+      "note_en": "",
+      "url": "",
+      "org": "",
+      "place": "",
+      "online": false,
+      "note": "",
+      "cat": "other",
+      "reg": {
+        "state": "closed",
+        "url": "",
+        "until": ""
+      },
+      "links": []
+    },
+    {
+      "date": "2026-12-01",
+      "end": "",
       "time": "16:00",
       "title": "Нетворкинг Бизнес-клуба МГИМО",
       "title_en": "",
