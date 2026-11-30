@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-q43+E5gmFxyiLX0ydXPd7ELmS/wOwYAZy2cJ1EtsMPM=' 'sha256-c3GVrEXTH3b08NqmQ69XUYyEi3GXF+jepk8pozBG9ho=' 'sha256-7wU/AaE0JSMbZSuRAVmtwqOxyAAxngO6TnVjmKUfrLg=' 'sha256-gTmwxOaiHv5L+9LX8arNjOpJT7WNVqbbqU3ZfE43NiY=' 'sha256-x5V8EZh7RZ4rjXY9Bng01PBBsZQuyflC08l6WsGBsLg=' 'sha256-U1AwtSCjq2PmNqAIZxFXPIZP8FK3nGi9zSKTR55GEFQ=' 'sha256-CiEe6H2J5vuMmSC0Aol4oNodsSw0M3JIO7gbILXdCo8='; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-q43+E5gmFxyiLX0ydXPd7ELmS/wOwYAZy2cJ1EtsMPM=' 'sha256-c3GVrEXTH3b08NqmQ69XUYyEi3GXF+jepk8pozBG9ho=' 'sha256-7wU/AaE0JSMbZSuRAVmtwqOxyAAxngO6TnVjmKUfrLg=' 'sha256-99Fqa5UQTkuTJWBd7UNaJ3Ys6AqSJuXs+4RCcxoKwlk=' 'sha256-x5V8EZh7RZ4rjXY9Bng01PBBsZQuyflC08l6WsGBsLg=' 'sha256-U1AwtSCjq2PmNqAIZxFXPIZP8FK3nGi9zSKTR55GEFQ=' 'sha256-CiEe6H2J5vuMmSC0Aol4oNodsSw0M3JIO7gbILXdCo8='; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Дайджест мероприятий – Студенческий союз МГИМО</title>
 <meta name="description" content="Мероприятия студенческих объединений МГИМО на неделю: лекции, игры, спорт, выезды. Обновляется каждую неделю.">
@@ -829,6 +829,14 @@ a.wb-day.today:hover{background:#6dff58}
 
 @keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.82)}}
 /* ===== Голубь Димуся ===== */
+/* сцена Димуси и Гуся внизу экрана */
+.pet-stage{position:fixed;left:0;bottom:env(safe-area-inset-bottom,0px);z-index:17;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges}
+.pet-stage[hidden]{display:none}
+.pet-sbub{position:fixed;left:0;top:0;z-index:19;max-width:240px;width:max-content;transform:translate(-50%,-100%);background:#f1f3ff;color:#06081c;font:700 13px/1.35 var(--f-body);padding:9px 12px;pointer-events:none;opacity:0;transition:opacity .2s;clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))}
+.pet-sbub.on{opacity:1}
+.pet-sbub-g{background:#ffd23f}
+@media print{.pet-stage,.pet-sbub,.adv{display:none}}
+
 .pet{position:fixed;top:0;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);z-index:18;pointer-events:none;overflow:hidden}
 .pet[hidden]{display:none}
 .pet-bird,.pet-env{position:absolute;left:0;top:0;padding:0;margin:0;border:0;background:none;pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;will-change:transform}
@@ -1979,6 +1987,7 @@ var PET_TIPS={"gPlate1": [34, 27], "gPlate2": [35, 32], "gPlate3": [34, 38]};var
   function toNY() { var d = Math.ceil((new Date(NOW.getFullYear() + 1, 0, 1) - NOW) / 864e5); return plural(d, T.season.days); }
   function seasonLine() {
     var L = T.season; if (!L || !SEASONS) return null;
+    if (WINTER && Math.random() < 0.3) { var sk = skinLine(); if (sk) return { text: sk }; }
     if (MON === 2 && DAY === 24) return { text: fmt(L.bday, { n: plural(NOW.getFullYear() - 2004, L.years) }), always: true };
     if (MON === 12 && DAY >= 20) return { text: fmt(pick(L.newYear), { n: toNY() }) };
     if (MON === 12 && L.december && Math.random() < 0.7) return { text: fmt(pick(L.december), { n: toNY() }) };
@@ -2019,7 +2028,7 @@ var PET_TIPS={"gPlate1": [34, 27], "gPlate2": [35, 32], "gPlate3": [34, 38]};var
   var bird = el('button', 'pet-bird'); bird.type = 'button'; bird.setAttribute('aria-label', T.aria);
   // кадр голубя шире его самого: по краям поля, куда голова уходит в наклоне
   var PADX = (FR.stand.width - 24) / 2;
-  var cv = el('canvas'); cv.width = FR.stand.width; cv.height = 20; cv.style.width = FR.stand.width * S + 'px'; cv.style.height = H + 'px'; cv.style.marginLeft = -PADX * S + 'px';
+  var cv = el('canvas'); cv.width = FR.stand.width; cv.height = 20; cv.style.width = FR.stand.width * S + 'px'; cv.style.height = H + 'px'; cv.style.marginLeft = -PADX * S + 'px'; cv.height = 28; cv.style.height = 28 * S + 'px'; cv.style.marginTop = -8 * S + 'px';
   var g = cv.getContext('2d');
   bird.appendChild(cv); root.appendChild(bird);
   // шляпа как у Важного Гуся (код «важныйдимуся»)
@@ -2039,7 +2048,7 @@ var PET_TIPS={"gPlate1": [34, 27], "gPlate2": [35, 32], "gPlate3": [34, 38]};var
 
   /* ---------- состояние ---------- */
   var P = { x: -200, y: 0, face: -1, mode: 'off', at: 'air', frame: 'stand', timer: 0, seq: 0, hop: 0, talk: 0, blink: 0, nextBlink: 2, z: 0, night: false, carry: false, hatOn: false, hatLeft: 0, caught: 0, snowT: 8, sway: 0, stomp: 0 };
-  function gy() { return VH - H - 6; }
+  function gy() { return VH - H - groundH(); }
   function minX() { return 8; }
   function maxX() { return VW - W - 8; }
 
@@ -2193,9 +2202,9 @@ var PET_TIPS={"gPlate1": [34, 27], "gPlate2": [35, 32], "gPlate3": [34, 38]};var
   function draw() {
     var y = P.y - (P.hop > 0 ? Math.sin(Math.PI * P.hop / 0.3) * 10 : 0);
     bird.style.transform = 'translate3d(' + Math.round(P.x) + 'px,' + Math.round(y + P.stomp * S) + 'px,0)' + (P.hatOn ? ' scale(1.1)' : '') + (P.sway ? ' rotate(' + P.sway + 'deg)' : '');
-    var key = P.frame + P.face;
+    var key = P.frame + P.face + skinKey();
     if (key !== drawn) {
-      g.clearRect(0, 0, cv.width, 20); g.drawImage(FR[P.frame], 0, 0);
+      g.clearRect(0, 0, cv.width, cv.height); g.drawImage(petFrame(P.frame, P.face < 0), 0, 0);
       cv.style.transform = P.face < 0 ? 'scaleX(-1)' : '';
       drawn = key;
     }
@@ -2226,6 +2235,7 @@ var PET_TIPS={"gPlate1": [34, 27], "gPlate2": [35, 32], "gPlate3": [34, 38]};var
     if (P.mode === 'off') return;
     // пока идёт сценка с Важным Гусём, Димуся говорит только свои реплики из неё
     if (typeof G !== 'undefined' && G.mode !== 'off' && !force) return;
+    if (busyW && !force) return;
     sayTxt.textContent = text; sayActs.textContent = '';
     (acts || []).forEach(function (a, i) {
       var b;
@@ -2319,7 +2329,7 @@ var PET_TIPS={"gPlate1": [34, 27], "gPlate2": [35, 32], "gPlate3": [34, 38]};var
   // цилиндр падает с неба, Димуся подпрыгивает и ловит его головой; 15 секунд важно расхаживает,
   // потом подбрасывает шляпу головой – и она улетает вверх
   var capEl = null;
-  if (NY) { capEl = sprite('cap', 'pet-cap'); bird.appendChild(capEl); }
+  if (NY && !WINTER) { capEl = sprite('cap', 'pet-cap'); bird.appendChild(capEl); }   // зимой шапка – часть скина
   function placeCap() {
     // когда на Димусе цилиндр Гуся, новогоднюю шапку прячем
     if (P.hatOn || P.mode === 'hat') { capEl.style.visibility = 'hidden'; return; }
@@ -2559,6 +2569,7 @@ var PET_TIPS={"gPlate1": [34, 27], "gPlate2": [35, 32], "gPlate3": [34, 38]};var
   function pwFocus() { if (!pwInp || !pwInp.isConnected) return; try { pwInp.focus({ preventScroll: true }); } catch (x) { pwInp.focus(); } }
   function secret(code) {
     if (/^(важныйгусь67|importantgoose67)$/.test(code)) gooseCome();
+    else if (/^(сливки67|slivki67)$/.test(code)) { if (!playW(slivki())) speak(T.whisperNo); }
     else if (/^(сырники67|syrniki67)$/.test(code)) { if (pressPhoto()) gooseCome(true); else speak(T.whisperSyr); }
     else if (/^(важныйдимуся|importantdimusya)$/.test(code)) hatCode();
     else if (/^(димуся|dimusya)$/.test(code)) flock();
@@ -2616,6 +2627,7 @@ var PET_TIPS={"gPlate1": [34, 27], "gPlate2": [35, 32], "gPlate3": [34, 38]};var
     if (e.key && e.key.length === 1) { keys = (keys + e.key.toLowerCase()).slice(-8); if (/(димуся|dimusya)$/.test(keys)) { keys = ''; flock(); } }
     if (ch && ch !== ' ') {
       if (/важныйгусь67$/.test(gkeys) || /importantgoose67$/.test(lkeys)) { gkeys = lkeys = ''; gooseCome(); }
+      else if (/сливки67$/.test(gkeys) || /slivki67$/.test(lkeys)) { gkeys = lkeys = ''; playW(slivki()); }
       else if (/сырники67$/.test(gkeys) || /syrniki67$/.test(lkeys)) { gkeys = lkeys = ''; if (pressPhoto()) gooseCome(true); }
     }
   });
@@ -2794,7 +2806,7 @@ var PET_TIPS={"gPlate1": [34, 27], "gPlate2": [35, 32], "gPlate3": [34, 38]};var
   gsay.appendChild(gsayTxt); gsay.appendChild(gtail); groot.appendChild(gsay);
   document.body.insertBefore(groot, root);
   var gBias = 0, gSayLeft = 0, gBox = null, gDrawn = '', gRaf = 0, gLast = 0;
-  function ggy() { return VH - GH - 6; }
+  function ggy() { return VH - GH - groundH(); }
   function gSpeak(text, ms) { hideSay(); gsayTxt.textContent = text; gsay.hidden = false; gBox = null; gSayLeft = ms || clamp(text.length * 70, 3200, 9000); G.talk = Math.min(2.4, 0.6 + text.length * 0.02); }
   // шаги сценки выполняются по очереди: идти, замереть в позе, сказать, подождать
   function gNext() {
@@ -2990,6 +3002,467 @@ var PET_TIPS={"gPlate1": [34, 27], "gPlate2": [35, 32], "gPlate3": [34, 38]};var
     if (!syrEl) return;
     var e = syrEl; syrEl = null; e.classList.add('gone'); setTimeout(function () { e.remove(); }, 450);
   }
+
+  /* ---------- зима: скины Димуси, сцена с Важным Гусём, снежный пол (адвент-календарь) ---------- */
+  var WSK = [{"id": "santa", "scarf": ["R", "W"], "parts": [{"x": 12, "y": -4, "rows": [".KK.........", "KWWK..KKK...", "KWvKKKRRrK..", ".KKRRRRRRrK.", "...KRRRRRrK.", "..KWWWWWWWvK", "..KvWWWWWWvK", "...KKKKKKKK."]}], "lines": {"ru": ["Колпак Санты – стандарт новогоднего протокола.", "Хо-хо… Ой, это не моя реплика. Курлык!", "Кто хорошо учился весь семестр – тому подарки. Кто нет – тоже, я добрый."], "en": ["Santa's hat is the standard New Year protocol.", "Ho-ho… oops, that's not my line. Coo!", "Good students get presents. Everyone else too – I'm kind."]}}, {"id": "sweater", "scarf": ["W", "h"], "neck": "W", "body": "sweater", "ends": "none", "endFill": "R", "parts": [], "lines": {"ru": ["Бабушка связала. Не обсуждается.", "В таком свитере даже подготовка к сессии кажется уютной.", "Тёплый свитер, тёплые слова и ни одного холодного дедлайна."], "en": ["Grandma knitted it. Not up for discussion.", "In this sweater even exam prep feels cosy.", "Warm sweater, warm words and not a single cold deadline."]}}, {"id": "ushanka", "scarf": ["r", "c"], "fringe": "c", "parts": [{"x": 14, "y": -3, "rows": ["...KKKKK...", "..KCCCuCK..", ".KCCuCCCCK.", "KcccccccccK", "KcMcccccMcK", "KKMMcKKKKK.", ".KMcMK.....", ".KcMMK.....", ".KMMcK.....", "..KMK......", "...u.......", "..u........"]}, {"x": 13, "y": 18, "rows": [".CC.CC.", "CuCCuC."]}], "lines": {"ru": ["В ушанке никакой мороз не страшен. Даже сессия.", "Уши опустил – лекцию не слышу. Шучу, всё слышу.", "Ушанка и валенки – классика зимней дипломатии."], "en": ["No frost scares me in an ushanka. Not even exams.", "Ear flaps down – I can't hear the lecture. Kidding, I can.", "Ushanka and valenki – classic winter diplomacy."]}}, {"id": "beanie", "scarf": ["W", "n"], "neck": "W", "ends": "none", "endFill": "L", "body": "hoodie", "parts": [{"x": 14, "y": -6, "rows": ["....KKK....", "...KWqWK...", "...KqWqK...", "..KKNNNKK..", ".KNNnNnNNK.", ".KNWNWNWNK.", "KNNNNNNNNNK", "KWWWWWWWWWK", "KnWnWnWnWnK", ".KKKKKKKKK."]}], "lines": {"ru": ["Тепло и в цветах Студсоюза.", "Буква С на груди – как у Супермена. Только у нас она значит «Студсоюз».", "Только вместе, только вперёд – и только в шапке."], "en": ["Warm and in Student Union colours.", "The S on my chest is like Superman's. Only ours means \"Studsoyuz\".", "Only together, only forward – and only in this hat."]}}, {"id": "mandarin", "scarf": ["N", "n"], "fringe": "O", "fringe2": "O", "parts": [{"x": 13, "y": -4, "rows": ["....KuK.KK..", "....KuKKNnK.", "..KKKuKNnK..", ".KOOOcOOOOK.", "KOOcOOOOOOOK", "KOOOOOOcOOOK", "KOcOOOKKKKOK", "KOOOOK......", "KOcOOK......", "KOOOOK......", ".KKKK......."]}], "lines": {"ru": ["Я теперь пахну Новым годом.", "Капюшон-мандарин: снаружи оранжевый, внутри – праздничный.", "Чищу мандарин в одно движение. Голубиный навык."], "en": ["I smell like New Year now.", "Mandarin hood: orange outside, festive inside.", "I peel a mandarin in one move. Pigeon skill."]}}, {"id": "snowman", "scarf": ["b", "W"], "ends": "none", "endFill": "W", "body": "snow", "parts": [{"x": 13, "y": -4, "rows": ["...KKKKK..", "..KRRRRrK.", "..KRRRRrK.", "..KRRRRrK.", "..KRRRRrK.", ".KRRRRRRrK", ".KKKKKKKKK"]}, {"x": 4, "y": 6, "rows": [".u..", "u.u.", "..u.", "...u"]}, {"x": 23, "y": 6, "rows": ["..u.", ".u.u", "u..."]}, {"x": 20, "y": 11, "rows": ["K"]}, {"x": 20, "y": 13, "rows": ["K"]}, {"x": 19, "y": 15, "rows": ["K"]}, {"x": 23, "y": 4, "rows": ["OOo"]}, {"x": 23, "y": 5, "rows": ["o"]}], "lines": {"ru": ["Я снеговик. Не растопите меня взглядом.", "Морковка настоящая, ведро одолжил у ивент-отдела.", "Холодно? Мне – идеально."], "en": ["I'm a snowman. Don't melt me with your stare.", "The carrot is real, the bucket is borrowed from the event team.", "Cold? Perfect for me."]}}, {"id": "party", "scarf": ["R", "Y"], "fringe": "Y", "fringe2": "n", "parts": [{"x": 16, "y": -8, "rows": ["...Y...", "..YqY..", "...K...", "..KnK..", "..KYK..", ".KnnnK.", ".KYYYK.", "KnnnnnK", "KYYYYYK", "KKKKKKK"]}, {"x": 24, "y": 4, "rows": ["RYRY"]}, {"x": 27, "y": 3, "rows": ["Y"]}, {"x": 9, "y": -3, "rows": ["R"]}, {"x": 26, "y": -2, "rows": ["n"]}, {"x": 6, "y": 3, "rows": ["Y"]}, {"x": 12, "y": -6, "rows": ["b"]}, {"x": 25, "y": 8, "rows": ["R"]}], "lines": {"ru": ["Пять мероприятий за месяц – я официально тусовщик Студсоюза.", "Дудочка с собой: где Студсоюз, там и праздник.", "Дайджест открыл – на мероприятие пошёл. Всё по протоколу."], "en": ["Five events in a month – I'm officially the Student Union's party pigeon.", "Party horn ready: where the Student Union is, there's a party.", "Opened the digest – went to the event. By protocol."]}}, {"id": "gold", "scarf": ["Y", "W"], "fringe": "Y", "twinkle": 1, "parts": [{"x": 12, "y": -4, "rows": [".KK.........", "KWWK..KKK...", "KWvKKKYqYK..", ".KKYqYYYYyK.", "...KYYqYYyK.", "..KWWWWWWWvK", "..KvWWWWWWvK", "...KKKKKKKK."]}, {"x": 13, "y": 18, "rows": [".Yy.Yy.", "YYyYYy."]}, {"x": 7, "y": -3, "rows": [".q.", "qWq", ".q."]}, {"x": 26, "y": -1, "rows": ["q"]}, {"x": 9, "y": 4, "rows": ["q"]}], "lines": {"ru": ["Золотой колпак – для самых верных.", "Тот же колпак Санты, только из чистого золота. Заслужил.", "Золото не за скорость, а за верность: ни одного пропущенного окошка."], "en": ["The golden hat is for the most loyal.", "Santa's hat, only pure gold. Earned it.", "Gold not for speed but for loyalty: not a single window missed."]}}, {"id": "ded", "scarf": ["W", "R"], "body": "coat", "twinkle": 1, "hold": {"rows": "..q..|.qQq.|qQqQq|.qQq.|..q..|.KYK.|.RYR.|R.u.R|..Mu.|..uM.|..Mu.|..uM.|..Mu.|..uM.|..Mu.|..uM.|..Mu.|..uM.|..Mu.|..uM.|..Mu.|..uM.|..uu.", "x": 23, "y": -8}, "parts": [{"x": 13, "y": -4, "rows": [".....KKK....", "....KRYRK...", "...KRRqRRK..", "..KRYRRRqrK.", ".KRRRRRYRrK.", "KWWWWWWWWWvK", "KvWqWWqWWWvK", ".KKKKKKKKKK."]}, {"x": 17, "y": 5, "rows": [".KqqqqK", "KqqqqvK", "KqqqqvK", "KqqqqvK", "KqqqqvK", ".KqqvK.", "..KvK..", "...K..."]}, {"x": 22, "y": 5, "rows": ["qq"]}, {"x": 10, "y": 11, "rows": [".q.", "qWq", ".q."]}, {"x": 13, "y": 18, "rows": [".rR.rR.", "rRRrRR."]}], "lines": {"ru": ["Хо-хо-хо! Подарки раздаю по протоколу.", "Я прошёл весь календарь и собрал телеграмму. Теперь я официально Дед Мороз Студсоюза.", "Посох волшебный: взмахну – и сессия сдана. Ну, или хотя бы начата.", "Загадывай желание – я передам его куда надо. Голубиной почтой.", "Двадцать четыре буквы, тридцать одно окошко и один очень важный голубь.", "Подарки получат все: и кто ходил на мероприятия, и кто очень собирался."], "en": ["Ho-ho-ho! Presents by protocol.", "I opened the whole calendar and got the telegram. I'm officially the Student Union's Ded Moroz now.", "Magic staff: one wave – and exams are passed. Or at least started.", "Make a wish – I'll deliver it. By pigeon post.", "Twenty-four letters, thirty-one windows and one very important pigeon.", "Everyone gets presents: those who came to events and those who really meant to."]}}], WTX = {"ru": {"k": "ru", "cream1": "О! Где-то тут были сливки…", "cream2": "Не хватает только…", "cream3": "Вишенка! По протоколу.", "cream4": "Сливки – 67 из 10. Это был дипломатический приём, а не перекус.", "staff": "С Новым годом, Студсоюз! Пусть всё задуманное сбудется.", "jug1": "Смотри, что умею!", "jug2": "Витамин C по протоколу. И ни одной дольки мимо!", "tree0": "Важная доставка!", "tree1": "Ёлка доставлена. Важно и нарядно.", "tree2": "Ух ты, с огоньками! Спасибо, Гусь!", "spark0": "Минутку. Где-то в цилиндре было…", "spark1": "Вот! Бенгальские огни. Один тебе.", "spark2": "Спасибо! Красота!", "spark3": "С наступающим! Огонь бенгальский, гусь – важный.", "spark4": "Только колпак мне не подпали!", "gift0": "Димуся, это тебе. От всего гусиного сердца.", "gift1": "Там сырники! Важные. Спасибо!", "party": "Пять мероприятий из дайджеста за декабрь! Держи скин «Тусовщик» – он в гардеробе на главной.", "december": ["До Нового года {n}. Я уже составляю список желаний – пока там только крошки.", "Декабрь! Время подводить итоги года и есть мандарины.", "До Нового года {n}. Самое время сходить на мероприятие Студсоюза и готовиться к сессии.", "Снег идёт – значит, у меня в календаре новая марка.", "Зимой голуби распушаются, чтобы не мёрзнуть. Я распушаюсь для красоты.", "Новогодний протокол: колпак, мандарины, дайджест.", "Желаю, чтобы сессия сдалась с первого раза, а каникулы были длинными.", "Пусть в новом году у тебя будет больше хороших событий, чем снежинок за окном.", "Желаю найти друзей на всех факультетах. Голуби знают: в стае теплее.", "Пусть дедлайны будут далеко, а мандарины – близко.", "Желаю, чтобы все твои идеи в новом году стали проектами."]}, "en": {"k": "en", "cream1": "Oh! There was whipped cream somewhere…", "cream2": "All that is missing is…", "cream3": "A cherry! By protocol.", "cream4": "Cream: 67 out of 10. That was a diplomatic reception, not a snack.", "staff": "Happy New Year, Student Union! May all your plans come true.", "jug1": "Watch this!", "jug2": "Vitamin C by protocol. Not a single slice dropped!", "tree0": "Important delivery!", "tree1": "Tree delivered. Important and festive.", "tree2": "Wow, with lights! Thank you, Goose!", "spark0": "One moment. It was somewhere in my top hat…", "spark1": "Here! Sparklers. One for you.", "spark2": "Thank you! Beautiful!", "spark3": "Happy holidays! The sparkler is festive, the goose is important.", "spark4": "Just don't set my hat on fire!", "gift0": "Dimusya, this is for you. From the bottom of my goose heart.", "gift1": "Syrniki inside! Important ones. Thank you!", "party": "Five digest events in December! You got the Party pigeon skin – find it in the wardrobe on the main page.", "december": ["{n} left until New Year. I'm writing my wish list – so far it only has crumbs.", "December! Time to sum up the year and eat mandarins.", "{n} until New Year. A good time to come to a Student Union event and get ready for exams.", "It's snowing – so there's a new stamp in my calendar.", "In winter pigeons fluff up to keep warm. I fluff up for style.", "New Year protocol: hat, mandarins, digest.", "I wish your exams pass on the first try and your holidays last long.", "May the new year bring you more good events than snowflakes outside.", "I wish you friends on every faculty. Pigeons know: it's warmer in a flock.", "May deadlines be far and mandarins be close.", "I wish all your ideas become projects next year."]}};
+  var WT = WTX[T.lang === 'ru' ? 'ru' : 'en'];
+  Object.assign(PET_PAL, { r: '#b8241c', v: '#c9cfee', b: '#3b6cff', j: '#2342b8', z: '#0f7a1c' });
+  var ADVK = 'ss-advent';
+  function advGet() { try { return JSON.parse(localStorage.getItem(ADVK)) || {}; } catch (e) { return {}; } }
+  function advSet(s) { try { localStorage.setItem(ADVK, JSON.stringify(s)); } catch (e) {} }
+  var skinOf = function (id) { return WSK.find(function (s) { return s.id === id; }); };
+  // какой наряд на Димусе: выбранный в гардеробе календаря, в новогодние дни по умолчанию колпак Санты
+  var WEARC = null;
+  function wearId() {
+    if (WEARC !== null) return WEARC;
+    if (!WINTER) return (WEARC = '');
+    var s = advGet();
+    return (WEARC = s.wear && s.skins && s.skins[s.wear] && skinOf(s.wear) ? s.wear : NY ? 'santa' : 'plain');
+  }
+  addEventListener('storage', function (e) { if (e.key === ADVK) { WEARC = null; drawn = ''; } });
+  var PLAIN = { id: 'plain', scarf: ['R', 'W'], parts: [], lines: [] };
+
+  /* сборка кадра: тело, шарф, костюм, шапка, предмет в крыле */
+  // тело ищем по самому телу (а не по шее): так костюм не «слетает», когда Димуся клюёт и шея уходит вниз
+  function bodyBox(rows) { var bt = -1, last = -1; rows.forEach(function (r, y) { if (/[LGD]/.test(r)) { if (bt < 0) bt = y; last = y; } }); return { bt: bt, last: last, dy: last - 16 }; }
+  function headOf(rows) {
+    for (var y = 0; y < rows.length; y++) { var a = rows[y].indexOf('H'), b = rows[y].lastIndexOf('H'); if (a >= 0) return { x: (a + b + 1) / 2, y: y - 1 }; }
+    return { x: 19, y: 1 };
+  }
+  // рисунок на теле ставим по координатам стоячего кадра; клетка рисуется, только если под ней тело
+  function stamp(g, pic, x0, y0, color) { pic.forEach(function (r, y) { for (var x = 0; x < r.length; x++) { var c = r[x], row = g[y0 + y]; if (c === '.' || !row || 'LGDRrNnzWhPO'.indexOf(row[x0 + x]) < 0) continue; row[x0 + x] = color || c; } }); }
+  function scarfW(rows, a, b, k) {
+    var r0 = -1, xb = 1e9;
+    for (var y = 0; y < rows.length && r0 < 0; y++) if (/[Nn]/.test(rows[y])) r0 = y;
+    if (r0 < 0 || r0 + 4 >= rows.length) return rows;
+    var g = rows.map(function (r) { return r.split(''); });
+    [r0 + 1, r0 + 2].forEach(function (yy, i) { g[yy].forEach(function (c, x) { if ('NnPH'.indexOf(c) >= 0) { g[yy][x] = i === 0 || x % 3 ? a : b; xb = Math.min(xb, x); } }); });
+    [r0 + 3, r0 + 4].forEach(function (yy) { var c = g[yy][xb + 1]; if (c && c !== '.' && c !== 'K') g[yy][xb + 1] = a; });
+    if (k.neck) g[r0].forEach(function (c, x) { if ('NnP'.indexOf(c) >= 0) g[r0][x] = k.neck; });
+    var ends = k.ends || 'scarf', fr = k.fringe || a, lastY = -1, xs = [];
+    g.forEach(function (r, y) { if (y <= r0 + 2) return; r.forEach(function (c, x) { if (c !== 'P') return; if (ends === 'none') { g[y][x] = k.endFill || 'L'; return; } g[y][x] = (y - r0) % 2 ? a : b; if (y >= lastY) { if (y > lastY) xs = []; lastY = y; xs.push(x); } }); });
+    if (ends !== 'none' && lastY >= 0 && g[lastY + 1]) xs.forEach(function (x, i) { if (g[lastY + 1][x] && g[lastY + 1][x] !== '.') g[lastY + 1][x] = i % 2 ? (k.fringe2 || 'K') : fr; });
+    return g.map(function (r) { return r.join(''); });
+  }
+  var XTREE = ['..Y..', '..N..', '.NNN.', 'NNnNN', '..u..'];
+  function recolor(rows, fn) {
+    var bb = bodyBox(rows);
+    return rows.map(function (r, y) { return r.split('').map(function (c, x) { return y < bb.bt ? c : fn(c, x, y, bb); }).join(''); });
+  }
+  var BODY = {
+    sweater: function (rows) {
+      var g = recolor(rows, function (c, x, y, bb) {
+        if ('PNn'.indexOf(c) >= 0) c = 'L';
+        if ('LGD'.indexOf(c) < 0 || x < 7) return c;
+        if (y === bb.last) return x % 2 ? 'W' : 'h';
+        if (y === bb.last - 1) return 'r';
+        if (y === bb.last - 2) return x % 4 === 1 ? 'W' : x % 2 ? 'N' : 'R';
+        return c === 'D' ? 'r' : 'R';
+      }).map(function (r) { return r.split(''); }), bb = bodyBox(rows);
+      stamp(g, XTREE, 16, 9 + bb.dy);
+      return g.map(function (r) { return r.join(''); });
+    },
+    coat: function (rows) {
+      return recolor(rows, function (c, x, y, bb) {
+        if ('LGD'.indexOf(c) < 0) return c;
+        if (y === bb.last || (y === bb.last - 1 && x % 2)) return 'W';
+        if (c === 'L' && x >= 21) return 'W';
+        return c === 'D' ? 'r' : 'R';
+      });
+    },
+    hoodie: function (rows, o) {
+      var g = recolor(rows, function (c, x, y, bb) {
+        if ('PNn'.indexOf(c) >= 0) c = 'L';
+        if ('LGD'.indexOf(c) < 0 || x < 7) return c;
+        if (y === bb.last) return 'n';
+        if (y === bb.bt + 1 && x < 16) return 'n';
+        return c === 'D' ? 'z' : 'N';
+      }).map(function (r) { return r.split(''); }), bb = bodyBox(rows);
+      stamp(g, o.flip ? ['WW.', '..W', '..W', 'WW.'] : ['.WW', 'W..', 'W..', '.WW'], 18, 11 + bb.dy, 'W');   // буква «С» читается в любую сторону
+      return g.map(function (r) { return r.join(''); });
+    }
+  };
+  var SNOW = { L: 'W', H: 'W', G: 'h', D: 'g', N: 'W', n: 'W', P: 'W', E: 'K' };
+  var WINGS = {
+    wing: { x: 12, y: 6, rows: ['............KKK', '..........KKGLK', '........KKGGGK.', '......KKGGGDK..', '....KKGGGDDK...', '..KKGGDDDKK....', '.KGGDDKKK......', 'KKKKK..........'] },
+    high: { x: 19, y: 1, rows: ['.......KK', '......KLK', '.....KGK.', '......KGK', '.....KGK.', '....KGGK.', '...KGGK..', '..KGGDK...', '.KGGDK....', 'KGDDK.....', 'KKK.......'] }
+  };
+  var TOPR = 8, CMP = {};
+  function compose(frame, id, o) {
+    o = o || {};
+    var key = [frame, id, o.hold || '', o.only || '', o.flip ? 'f' : ''].join('/');
+    if (CMP[key]) return CMP[key];
+    var k = skinOf(id) || PLAIN, base = PET_FR[frame].split('|'), h = headOf(base), dx = Math.round(h.x - 19), dy = h.y - 1;
+    var wing = WINGS[o.hold || (k.hold ? 'wing' : '')], rows = base;
+    if (wing) { var bbw = bodyBox(rows), g0 = rows.map(function (r, y) { return r.split('').map(function (c, x) { return y > bbw.bt && y < bbw.last && x >= 7 && x <= 16 && (c === 'G' || c === 'D') ? 'L' : c; }); }); wing.rows.forEach(function (r, y) { for (var x = 0; x < r.length; x++) if (r[x] !== '.' && g0[wing.y + y]) g0[wing.y + y][wing.x + x] = r[x]; }); rows = g0.map(function (r) { return r.join(''); }); }
+    if (k.body && BODY[k.body]) rows = BODY[k.body](rows, o);
+    if (k.scarf) rows = scarfW(rows, k.scarf[0], k.scarf[1], k);
+    if (k.body === 'snow') rows = rows.map(function (r) { return r.replace(/[LHGDNnPE]/g, function (c) { return SNOW[c]; }); });
+    var g = []; for (var i = 0; i < 28; i++) { g.push([]); for (var j = 0; j < 28; j++) g[i].push('.'); }
+    if (o.only !== 'parts') rows.forEach(function (r, y) { for (var x = 0; x < 28; x++) if (r[x] && r[x] !== '.') g[y + TOPR][x] = r[x]; });
+    function put(p, ox, oy) { p.rows.forEach(function (r, y) { for (var x = 0; x < r.length; x++) { var X = p.x + x + ox, Y = p.y + y + TOPR + oy; if (r[x] !== '.' && X >= 0 && X < 28 && Y >= 0 && Y < 28) g[Y][X] = r[x]; } }); }
+    if (o.only !== 'base') {
+      k.parts.forEach(function (p) { var body = p.y >= 6; put(p, body ? 0 : dx, body ? 0 : dy); });
+      if (k.hold && !o.hold) put({ x: k.hold.x, y: k.hold.y, rows: k.hold.rows.split('|') }, 0, 0);
+    }
+    return (CMP[key] = g.map(function (r) { return r.join(''); }));
+  }
+  function blitW(c, rows, x0, y0, flip) {
+    var w = rows[0].length;
+    rows.forEach(function (r, y) { for (var x = 0; x < w; x++) { var ch = r[x]; if (ch !== '.' && PET_PAL[ch]) { c.fillStyle = PET_PAL[ch]; c.fillRect(Math.round(x0 + (flip ? w - 1 - x : x)), Math.round(y0 + y), 1, 1); } } });
+  }
+  // кадр Димуси для обычной прогулки: холст 28×28, сверху 8 строк под шапку
+  var PFC = {};
+  function petFrame(name, flipped) {
+    var id = wearId(), key = name + '/' + id + '/' + (flipped ? 1 : 0) + '/' + (P.hatOn ? 1 : 0);
+    if (PFC[key]) return PFC[key];
+    var c = document.createElement('canvas'); c.width = 28; c.height = 28;
+    if (!id || BIRD.indexOf(name) < 0 || !PET_FR[name]) c.getContext('2d').drawImage(FR[name], 0, TOPR);
+    else blitW(c.getContext('2d'), compose(name, id, { flip: flipped, only: P.hatOn ? 'base' : '' }), 0, 0);
+    return (PFC[key] = c);
+  }
+  function skinKey() { return wearId() + (P.hatOn ? 'h' : ''); }
+
+  /* ---------- Важный Гусь в новогоднем наряде ---------- */
+  var GSCARF = { x: 18, y: 22, rows: ['KKKKKKKKK..', 'KRRWWRRWWK.', 'KRRWWRRWWK.', '.KKKKKRRK..', '.....KRWK..', '.....KRRK..', '.....KWWK..', '.....KRRK..', '.....W.W...'] };
+  var GWING = {
+    hold: { x: 22, y: 30, rows: ['..KKKKKKKK........', '.KWWWWWWWWKKKK....', 'KWWWWWWWWWWWWWKKK.', 'KhWWWWWWWWWWWWWWWK', '.KhhhhWWWWWWWWWWKK', '..KKKKhhhhhhhhKK..', '......KKKKKKKK....'] },
+    place: { x: 22, y: 30, rows: ['..KKKKKK..........', '.KWWWWWWKK........', 'KWWWWWWWWWKK......', 'KhWWWWWWWWWWKK....', '.KhhWWWWWWWWWWKK..', '..KKhhhWWWWWWWWWK.', '....KKKhhhhWWWWWK.', '.......KKKKhhhhK..', '...........KKKK...'] }
+  };
+  var GCW = {};
+  function gooseW(frame, wing) {
+    var key = frame + '/' + (wing || '');
+    if (GCW[key]) return GCW[key];
+    var g = PET_FR[frame].split('|').map(function (r) { return r.split(''); }), yb = -1, xa = 99, xe = -1;
+    g.forEach(function (r, y) { r.forEach(function (c, x) { if (c === 'R') { yb = y; xa = Math.min(xa, x); xe = Math.max(xe, x); } }); });
+    function put(p, ox, oy) { p.rows.forEach(function (r, y) { for (var x = 0; x < r.length; x++) { var Y = p.y + y + oy, X = p.x + x + ox; if (r[x] !== '.' && g[Y] && X >= 0 && X < 40) g[Y][X] = r[x]; } }); }
+    if (yb >= 0) {
+      for (var x = xa; x <= xe; x++) g[yb][x] = 'Y';
+      [[xe - 1, yb - 1, 'N'], [xe, yb - 1, 'n'], [xe, yb - 2, 'N'], [xe - 2, yb - 1, 'R'], [xe - 1, yb - 2, 'R']].forEach(function (p) { if (g[p[1]] && g[p[1]][p[0]]) g[p[1]][p[0]] = p[2]; });
+    }
+    // шарф привязан к клюву, а не к цилиндру: шляпу снимают – шарф остаётся на шее
+    var by = -1, bx = -1;
+    for (var yy = 0; yy < 30 && by < 0; yy++) { var ix = g[yy].indexOf('O'); if (ix >= 0) { by = yy; bx = ix; } }
+    if (by >= 0) put(GSCARF, bx - 29, by - 19);
+    if (wing) { for (var y2 = 33; y2 <= 39; y2++) for (var x2 = 0; x2 < 40; x2++) if (g[y2][x2] === 'g') g[y2][x2] = 'W'; put(GWING[wing], 0, 0); }
+    return (GCW[key] = g.map(function (r) { return r.join(''); }));
+  }
+  var SP = {
+    tree: ['.....Y.....', '....YYY....', '.....K.....', '....KNK....', '...KNNNK...', '...KNnNK...', '..KNNNNNK..', '..KNnNNNK..', '.KNNNNNnNK.', '.KNNNNNNNK.', 'KNNnNNNNNNK', 'KKKKKKKKKKK', '....KCK....', '....KCK....', '...KKKKK...'],
+    canH: ['.KKKKKKKK..', 'KhWRWRWWgK.', 'KhRWnWRWgKK', 'KhWRWRWWgK.', '.KKKKKKKK..'],
+    cherry: ['..N', '.N.', 'RR.', 'RrR', '.r.'], cherryB: ['N..', '.N.', '.RR', 'RrR', '.r.'],
+    blob: ['..q..', '.qqq.', 'qqhqq', 'hqqqh'], stick: ['g', 'g', 'g', 'g', 'g', 'D'], star: ['.Y.', 'YqY', '.Y.'], slice: ['..OO', '.OcO', 'OOo.'],
+    gift: PET_FR.gift.split('|'), giftO: PET_FR.giftO.split('|'),
+    smallTree: ['...q...', '..qNq..', '..NNN..', '.qNnNq.', '.NNNNN.', 'qNNnNNq', 'NNNNNNN', '...C...', '...C...'],
+    bigTree: ['.....Y.....', '....YYY....', '....qNq....', '...qNNNq...', '...NNRNN...', '..qNNNNnq..', '..NNnNNYN..', '.qNNNNNNNq.', '.NNYNNnNRN.', 'qNNNNNNNNNq', 'NNnNRNNNNnN', '....CCC....', '....CCC....']
+  };
+  PET_PAL.C = PET_PAL.C || '#6f3f24';
+  var LIGHTS = [[5, 4], [4, 6], [6, 7], [3, 8], [7, 9], [5, 10], [2, 10], [8, 10]], LC = ['R', 'Y', 'b', 'F'];
+
+  /* ---------- сцена внизу экрана: снежный пол с ёлочками и все зимние сценки ---------- */
+  var SHL = 64, GROUND = SHL - 6, SWL = 0;
+  var stg = el('canvas', 'pet-stage'), sg = stg.getContext('2d'), grd = document.createElement('canvas');
+  stg.setAttribute('aria-hidden', 'true');
+  var bubD = el('div', 'pet-sbub'), bubG = el('div', 'pet-sbub pet-sbub-g');
+  document.body.appendChild(stg); document.body.appendChild(bubD); document.body.appendChild(bubG);
+  function stageSize() {
+    var vw = innerWidth; SWL = Math.ceil(vw / S) + 1;
+    stg.width = SWL; stg.height = SHL; stg.style.width = SWL * S + 'px'; stg.style.height = SHL * S + 'px';
+    grd.width = SWL; grd.height = SHL;
+    var g2 = grd.getContext('2d'); g2.clearRect(0, 0, SWL, SHL);
+    if (WINTER) {
+      var trees = vw < 760 ? [[.03, 'bigTree'], [.86, 'smallTree']] : [[.02, 'bigTree'], [.07, 'smallTree'], [.64, 'smallTree'], [.94, 'bigTree']];
+      trees.forEach(function (t) { var rows = SP[t[1]]; blitW(g2, rows, Math.round(t[0] * SWL), SHL - 4 - rows.length); });
+      for (var x = 0; x < SWL; x++) {
+        var top = SHL - 6 + Math.round(1.3 * Math.sin(x / 11) + .8 * Math.sin(x / 4.3));
+        g2.fillStyle = '#ffffff'; g2.fillRect(x, top, 1, 1);
+        g2.fillStyle = '#f1f3ff'; g2.fillRect(x, top + 1, 1, SHL - top);
+        g2.fillStyle = '#dde1f7'; if (top > SHL - 6) g2.fillRect(x, top + 1, 1, 1);
+        g2.fillStyle = '#c9cfee'; if ((x * 7) % 13 === 0) g2.fillRect(x, SHL - 2, 1, 1); if ((x * 5) % 17 === 0) g2.fillRect(x, SHL - 4, 1, 1);
+      }
+    }
+    stg.hidden = !WINTER && !busyW;
+    renderW();
+  }
+  function groundH() { return WINTER ? 5 * S : 6; }
+
+  var DIM = { x: 0, y: GROUND - 19 - TOPR, frame: 'stand', lift: 0, hold: null, item: null };
+  var GO = { on: false, x: -44, face: 1, frame: 'gStand', wing: null, item: null, iy: 0 };
+  var DR = { on: false }, props = [], parts = [], cream = 0, cherry = null, spray = 0, busyW = false, nowW = 0, glow = 0;
+  var queue = [], cur = null, curT = 0, lastW = 0, wRaf = 0;
+  function dX(x) { return DIM.x + 27 - x; }
+  function dY(y) { return DIM.y + TOPR + y - DIM.lift; }
+  function silhouette(rows, x0, y0, color) { var w = rows[0].length; sg.fillStyle = color; rows.forEach(function (r, y) { for (var x = 0; x < w; x++) if (r[x] !== '.') sg.fillRect(x0 + w - 1 - x, y0 + y, 1, 1); }); }
+  function renderW() {
+    sg.clearRect(0, 0, SWL, SHL); sg.drawImage(grd, 0, 0);
+    if (!busyW) return;
+    props.forEach(function (p) {
+      if (p.k === 'tree') {
+        blitW(sg, SP.tree, p.x, p.y);
+        LIGHTS.forEach(function (l, i) { sg.fillStyle = PET_PAL[LC[(i + Math.floor(nowW / 350)) % 4]]; sg.fillRect(p.x + l[0], p.y + l[1], 1, 1); });
+      } else if (p.k === 'gift') blitW(sg, p.open ? SP.giftO : SP.gift, p.x, p.y);
+    });
+    if (GO.on) {
+      var fl = GO.face < 0, gx = GO.x, gy0 = GROUND - 47;
+      if (GO.item && !GO.itemFront) gItem(gx, gy0, fl);
+      blitW(sg, gooseW(GO.frame, GO.wing), gx, gy0, fl);
+      if (GO.item && GO.itemFront) gItem(gx, gy0, fl);
+    }
+    var id = wearId() || 'plain', x0 = DIM.x, y0 = DIM.y - DIM.lift;
+    if (DR.on) {
+      blitW(sg, compose(DIM.frame, DR.base, { only: 'base', flip: true }), x0, y0, true);
+      if (DR.flash) silhouette(compose(DIM.frame, DR.base, { only: 'base', flip: true }), x0, y0, DR.flash > 1 ? '#ffffff' : '#dde1f7');
+      if (DR.oldOn) { sg.globalAlpha = DR.oldA; blitW(sg, compose('stand', DR.from, { only: 'parts' }), x0 + DR.oldX, y0 + DR.oldY, true); sg.globalAlpha = 1; }
+      if (DR.newOn) blitW(sg, compose('stand', DR.to, { only: 'parts' }), x0, y0 + DR.newY, true);
+    } else blitW(sg, compose(DIM.frame, id, { hold: DIM.hold, flip: true }), x0, y0, true);
+    if (DIM.item) { var it = DIM.item; if (it.abs) blitW(sg, it.rows, DIM.x + it.dx, dY(it.y)); else blitW(sg, it.rows, dX(it.x) - it.rows[0].length + 1, dY(it.y)); }
+    if (spray) { sg.fillStyle = '#ffffff'; for (var i = 0; i < 3; i++) if ((Math.floor(nowW / 70) + i) % 2) sg.fillRect(DIM.x + 3, dY(4) - i, 1, 1); }
+    if (cream) { var b = SP.blob.slice(4 - cream); blitW(sg, b, dX(25), dY(4) - b.length + 1); }
+    if (cherry) blitW(sg, Math.floor(nowW / 110) % 2 ? SP.cherry : SP.cherryB, Math.round(cherry.x), Math.round(cherry.y));
+    if (glow) { var gx2 = dX(25), gy2 = dY(-6); sg.fillStyle = ['#c9cfee', '#ffffff', '#9fe7ff'][Math.floor(nowW / 90) % 3]; [[-2, 0], [2, 0], [0, -2], [0, 2], [-1, -1], [1, 1], [1, -1], [-1, 1]].forEach(function (d) { sg.fillRect(gx2 + d[0], gy2 + d[1], 1, 1); }); }
+    parts.forEach(function (p) {
+      sg.globalAlpha = Math.max(0, Math.min(1, p.life / p.max * 1.5));
+      if (p.rows) blitW(sg, p.rows, Math.round(p.x), Math.round(p.y)); else { sg.fillStyle = p.c; sg.fillRect(Math.round(p.x), Math.round(p.y), 1, 1); }
+    });
+    sg.globalAlpha = 1;
+    placeBubs();
+  }
+  function gItem(gx, gy0, fl) {
+    var it = GO.item, w = it.rows[0].length, h = it.rows.length, ix = fl ? gx + 40 - it.x - w : gx + it.x;
+    blitW(sg, it.rows, ix, gy0 + GO.iy - h + 1, fl);
+    if (it.spark && Math.random() < .8) sparks(ix, gy0 + GO.iy - h, 2, ['#ffd23f', '#ffffff', '#ff8a1f']);
+  }
+  function loopW(t) {
+    wRaf = 0;
+    var dt = Math.min(60, t - (lastW || t)); lastW = t; nowW = t;
+    if (cur) { curT += dt; if (cur.tick) cur.tick(Math.min(1, curT / (cur.dur || 1)), dt); if (curT >= (cur.dur || 0)) { cur = null; nextW(); } }
+    if (DIM.item && DIM.item.spark && Math.random() < .8) sparks(dX(DIM.item.x), dY(DIM.item.y) - 1, 2, ['#ffd23f', '#ffffff', '#ff8a1f']);
+    parts = parts.filter(function (p) { return (p.life -= dt) > 0; });
+    parts.forEach(function (p) {
+      if (p.orbit) { p.a += p.w * dt; p.x = p.cx + Math.cos(p.a) * p.rx; p.y = p.cy + Math.sin(p.a) * p.ry + p.vy * (p.max - p.life) / 16; return; }
+      p.x += (p.vx || 0) * dt / 16; p.y += (p.vy || 0) * dt / 16; p.vy = (p.vy || 0) + (p.g || 0) * dt / 16;
+    });
+    renderW();
+    if (busyW || parts.length) wRaf = requestAnimationFrame(loopW);
+  }
+  function nextW() {
+    cur = queue.shift() || null; curT = 0;
+    if (cur && cur.init) cur.init();
+    if (!cur) endW();
+  }
+  function endW() {
+    busyW = false; DIM.hold = null; DIM.item = null; DR.on = false; cream = 0; cherry = null; spray = 0; glow = 0; GO.on = false;
+    bubD.classList.remove('on'); bubG.classList.remove('on');
+    setTimeout(function () { if (!busyW) { props = []; renderW(); stg.hidden = !WINTER; } }, 6000);
+    bird.style.visibility = ''; drawn = ''; P.face = -1;
+    if (P.mode === 'stage') idle(2 + Math.random() * 2);
+  }
+  // запустить сценку: Димуся стоит на снегу, на время сценки его рисует сцена
+  function playW(list, needRoom, tries) {
+    if (busyW || P.mode === 'off') return false;
+    if (P.at !== 'ground' || (typeof G !== 'undefined' && G.mode !== 'off') || ['idle', 'peck', 'walk', 'stage'].indexOf(P.mode) < 0) {
+      // Димуся ещё в полёте или занят – попробуем чуть позже
+      if ((tries || 0) < 8) { setTimeout(function () { playW(list, needRoom, (tries || 0) + 1); }, 1500); return true; }
+      return false;
+    }
+    var minL = needRoom ? 76 : 14;
+    if (Math.round(P.x / S) - PADX < minL) {
+      if (needRoom && SWL < minL + 40) return false;
+      walkTo((minL + PADX + 2) * S, function () { playW(list, needRoom, tries); });
+      return true;
+    }
+    hideSay(); busyW = true; P.mode = 'stage'; P.face = -1;
+    DIM.x = Math.round(P.x / S) - PADX; DIM.frame = 'stand'; DIM.lift = 0;
+    stageSize(); stg.hidden = false; bird.style.visibility = 'hidden';
+    if (reduce) list = list.filter(function (s) { return s.say || s.keep; });
+    queue = list.slice(); nextW();
+    if (!wRaf) { lastW = 0; wRaf = requestAnimationFrame(loopW); }
+    return true;
+  }
+  function st(dur, init, tick) { return { dur: dur, init: init, tick: tick }; }
+  function waitW(ms) { return st(ms); }
+  function dsay(text, ms) { return { dur: 0, say: 1, init: function () { bubble(bubD, text, ms || 3200); } }; }
+  function gsayW(text, ms) { return { dur: 0, say: 1, init: function () { bubble(bubG, text, ms || 3200); } }; }
+  function fr(f, ms, who) { return st(ms, function () { (who || DIM).frame = f; }); }
+  // точки пути считаются в момент шага: Димуся мог успеть отойти, пока сценка ждала своей очереди
+  function walkG(from, to, face) {
+    var a = 0, b = 0, step = st(0, function () {
+      a = typeof from === 'function' ? from() : from; b = typeof to === 'function' ? to() : to;
+      step.dur = Math.max(1600, Math.abs(b - a) / 0.06); GO.on = true; GO.face = face; GO.x = a;
+    }, function (p) { GO.x = a + (b - a) * p; GO.frame = 'gWalk' + (Math.floor(curT / 90) % 8); });
+    return step;
+  }
+  function rel(dx) { return function () { return DIM.x + dx; }; }
+  function bowG() { return [fr('gBow1', 140, GO), fr('gBow2', 140, GO), fr('gBow3', 500, GO), fr('gBow2', 140, GO), fr('gBow1', 140, GO), fr('gStand', 200, GO)]; }
+  function heartW(x, y) { parts.push({ rows: PET_FR.heart.split('|'), x: x, y: y, vy: -.25, life: 1400, max: 1400 }); }
+  function sparks(x, y, n, cols) { for (var i = 0; i < n; i++) parts.push({ x: x, y: y, vx: (Math.random() - .5) * 1.6, vy: -Math.random() * 1.4, g: .06, c: pick(cols), life: 300 + Math.random() * 500, max: 800 }); }
+  function stars(x, y, n) { for (var i = 0; i < n; i++) { var a = i / n * 6.283; parts.push({ rows: SP.star, x: x - 1, y: y - 1, vx: Math.cos(a) * 1.1, vy: Math.sin(a) * 1.1 - .3, g: .03, life: 700, max: 700 }); } }
+  function boom(x, y, cols) { for (var i = 0; i < 26; i++) { var a = i / 26 * 6.283, v = .9 + Math.random() * .5; parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: .025, c: pick(cols), life: 900 + Math.random() * 400, max: 1300 }); } }
+  function goldRain() { for (var i = 0; i < 90; i++) parts.push({ x: Math.random() * SWL, y: -Math.random() * 40, vx: 0, vy: .25 + Math.random() * .5, c: pick(['#ffd23f', '#ffffff', '#9fe7ff']), life: 2600 + Math.random() * 1200, max: 3800 }); }
+  function lay(item) {
+    return [
+      st(260, function () { GO.wing = 'place'; }, function (p) { GO.iy = 31 + 6 * p; }),
+      st(260, null, function (p) { GO.iy = 37 + 10 * p; }),
+      st(120, function () { props.push({ k: item.k, x: GO.x + item.x, y: GROUND - item.rows.length + 1, open: false }); GO.item = null; }),
+      st(200, function () { GO.wing = 'hold'; }), st(150, function () { GO.wing = null; GO.frame = 'gStand'; })
+    ];
+  }
+  function bubble(elB, text, ms) { elB.textContent = text; elB.classList.add('on'); clearTimeout(elB._t); elB._t = setTimeout(function () { elB.classList.remove('on'); }, ms); }
+  function placeBubs() {
+    var top0 = (root.clientHeight || innerHeight) - SHL * S;
+    [[bubD, DIM.x + 12, DIM.y - 1 - DIM.lift], [bubG, GO.x + 26, GROUND - 47 + 4]].forEach(function (b) {
+      if (!b[0].classList.contains('on')) return;
+      var w = b[0].offsetWidth, x = Math.max(w / 2 + 6, Math.min(innerWidth - w / 2 - 6, b[1] * S));
+      b[0].style.left = x + 'px'; b[0].style.top = (top0 + b[2] * S) + 'px';
+    });
+  }
+
+  /* ---------- сценки ---------- */
+  function dressUp(id) {
+    var from = wearId() || 'plain', cx = DIM.x + 14, cy = DIM.y + TOPR + 8;
+    return [
+      st(10, function () { cx = DIM.x + 14; cy = DIM.y + TOPR + 8; DR.on = true; DR.from = from; DR.to = id; DR.base = from; DR.oldOn = true; DR.oldX = 0; DR.oldY = 0; DR.oldA = 1; DR.newOn = false; DR.flash = 0; }),
+      fr('flyA', 110), st(110, function () { DIM.frame = 'flyB'; DIM.lift = 3; }), st(110, function () { DIM.frame = 'flyA'; DIM.lift = 5; }), st(110, function () { DIM.frame = 'flyB'; DIM.lift = 3; }),
+      st(10, function () { DIM.frame = 'stand'; DIM.lift = 0; for (var i = 0; i < 34; i++) parts.push({ orbit: 1, cx: cx, cy: cy, rx: 13 + Math.random() * 4, ry: 6 + Math.random() * 4, a: Math.random() * 6.283, w: .012 + Math.random() * .006, vy: -.18, x: cx, y: cy, c: pick(['#ffffff', '#c9cfee', '#9fe7ff']), life: 1200 + Math.random() * 300, max: 1500 }); }),
+      st(420, null, function (p) { DR.oldY = -p * 3; }),
+      st(260, function () { DR.flash = 1; }, function (p) { DR.flash = p > .4 ? 2 : 1; DR.oldY = -3 - p * 10; DR.oldX = -p * 4; DR.oldA = 1 - p; }),
+      st(10, function () { DR.oldOn = false; DR.base = id; DR.newOn = true; DR.newY = -26; var s = advGet(); s.wear = id; advSet(s); WEARC = null; }),
+      st(180, null, function (p) { DR.flash = p < .6 ? 2 : 1; DR.newY = -26 + 24 * p * p; }),
+      st(140, function () { DR.flash = 0; }, function (p) { DR.newY = -2 + 3 * Math.sin(p * 3.14); }),
+      st(120, function () { DR.newY = 0; stars(cx, cy - 4, 10); sparks(cx, cy - 8, 12, ['#ffd23f', '#ffffff']); }, function (p) { DIM.lift = Math.round(2 * Math.sin(p * 3.14)); }),
+      st(10, function () { DR.on = false; DIM.lift = 0; }),
+      dsay(pick((skinOf(id) || PLAIN).lines[WT.k] || ['']), 3600), waitW(500)
+    ].concat(id === 'ded' ? staffMagic() : id === 'mandarin' ? juggleL() : []);
+  }
+  function slivki() {
+    return [
+      fr('talk', 200), dsay(WT.cream1, 2000), fr('stand', 500),
+      st(260, function () { DIM.hold = 'wing'; DIM.item = { abs: true, dx: -8, y: 2, rows: SP.canH }; sparks(rel(-4), dY(2), 6, ['#ffffff', '#ffd23f']); }),
+      st(500, null, function () { DIM.item.y = 2 + (Math.floor(curT / 70) % 2 ? -1 : 0); }),
+      st(100, function () { DIM.item.y = 2; }), st(220, function () { DIM.frame = 'talk'; }),
+      st(1200, function () { spray = 1; }, function (p) { cream = Math.min(4, 1 + Math.floor(p * 4)); }),
+      st(260, function () { spray = 0; DIM.frame = 'stand'; }),
+      st(240, function () { DIM.hold = null; DIM.item = null; sparks(rel(-4), dY(3), 5, ['#ffffff']); }),
+      dsay(WT.cream2, 1600), waitW(400),
+      st(950, function () { cherry = { x: dX(24) - 1, y: -6 }; }, function (p) { cherry.y = -6 + (dY(-4) + 6) * p * p; cherry.x = dX(24) - 1 + Math.round(Math.sin(p * 9)); if (Math.random() < .5) parts.push({ x: cherry.x + 1, y: cherry.y, c: '#ff6f91', life: 300, max: 300 }); }),
+      st(170, function () { sparks(dX(24), dY(-1), 8, ['#ffffff', '#ff6f91']); }, function (p) { cherry.y = dY(-4) - Math.round(2 * Math.sin(p * 3.14)); }),
+      st(100, function () { cherry.y = dY(-4); }),
+      dsay(WT.cream3, 1600), fr('blink', 140), fr('stand', 700),
+      fr('talk', 180), st(160, function () { cream = 0; cherry = null; DIM.frame = 'peck'; }), fr('stand', 150),
+      fr('talk', 130), fr('stand', 130), fr('talk', 130), fr('stand', 130), fr('talk', 130), fr('stand', 200),
+      st(10, function () { heartW(DIM.x + 8, dY(-6)); sparks(dX(24), dY(4), 6, ['#ffffff', '#ff6f91']); }),
+      dsay(WT.cream4, 4200), waitW(1200)
+    ];
+  }
+  function staffMagic() {
+    return [
+      st(400, function () { glow = 1; DIM.frame = 'stand'; }, function (p) { DIM.lift = Math.round(2 * p); }),
+      st(900, null, function () { if (Math.random() < .6) parts.push({ orbit: 1, cx: dX(25), cy: dY(-6), rx: 3 + Math.random() * 3, ry: 2, a: Math.random() * 6.283, w: .02, vy: -.35, x: 0, y: 0, c: pick(['#ffffff', '#9fe7ff', '#ffd23f']), life: 900, max: 900 }); }),
+      st(350, function () { boom(rel(-40), 12, ['#ffd23f', '#ffffff']); }), st(350, function () { boom(rel(-6), 6, ['#9fe7ff', '#ffffff']); }), st(500, function () { boom(rel(-22), 20, ['#ff4724', '#ffd23f']); }),
+      st(10, function () { goldRain(); DIM.lift = 0; }),
+      dsay(WT.staff, 4200), st(1800, null, function (p) { if (p > .9) glow = 0; })
+    ];
+  }
+  function juggleL() {
+    var S3 = [];
+    return [
+      fr('talk', 200), dsay(WT.jug1, 1300), fr('stand', 1100),
+      st(250, function () { var cx = rel(-2), base = dY(4); S3 = [0, 1, 2].map(function (i) { return { rows: SP.slice, x: cx, y: base, i: i, cx: cx, base: base, life: 99999, max: 99999 }; }); DIM.hold = 'wing'; S3.forEach(function (s) { parts.push(s); }); }),
+      st(5200, null, function () {
+        S3.forEach(function (s) { var t = (curT / 900 + s.i / 3) % 1, arc = Math.sin(t * 3.14); s.x = s.cx - 5 + 10 * t; s.y = s.base - 2 - 20 * arc; });
+        DIM.hold = (curT / 300) % 1 < .45 ? 'high' : 'wing';
+        DIM.frame = Math.floor(curT / 600) % 2 ? 'talk' : 'stand';
+      }),
+      st(10, function () { S3[1].life = 0; S3[2].life = 0; DIM.hold = 'wing'; DIM.frame = 'stand'; }),
+      st(520, function () { S3[0].x = dX(24) - 2; }, function (p) { S3[0].y = S3[0].base - 20 + 20 * p * p; }),
+      st(160, function () { S3[0].life = 0; DIM.hold = null; DIM.frame = 'peck'; sparks(dX(24), dY(4), 8, ['#ff8a1f', '#ffd23f']); }), fr('stand', 150),
+      fr('talk', 130), fr('stand', 130), fr('talk', 130), fr('stand', 200),
+      st(10, function () { heartW(DIM.x + 8, dY(-6)); }),
+      dsay(WT.jug2, 3600), waitW(800)
+    ];
+  }
+  // Гусь заходит слева; все точки – относительно Димуси
+  function gooseTree() {
+    var item = { k: 'tree', x: 32, rows: SP.tree };
+    return [
+      st(10, function () { GO.item = item; GO.wing = 'hold'; GO.iy = 31; GO.itemFront = false; }),
+      gsayW(WT.tree0, 1800), walkG(-50, rel(-68), 1), st(10, function () { GO.frame = 'gStand'; }), waitW(200)
+    ].concat(lay(item), [waitW(200), walkG(rel(-68), rel(-78), 1), st(10, function () { GO.frame = 'gStand'; })], bowG(), [
+      gsayW(WT.tree1, 3000), waitW(900), fr('talk', 300), dsay(WT.tree2, 2600), fr('stand', 1600),
+      walkG(rel(-78), -50, -1), st(10, function () { GO.on = false; })
+    ]);
+  }
+  function gooseSpark() {
+    return [
+      walkG(-50, rel(-60), 1), fr('gStand', 300, GO),
+      gsayW(WT.spark0, 2200), fr('gHat1', 300, GO), fr('gHat2', 600, GO), fr('gHat1', 300, GO),
+      st(300, function () { GO.frame = 'gStand'; GO.wing = 'hold'; GO.item = { x: 37, rows: SP.stick, spark: true }; GO.iy = 31; GO.itemFront = true; sparks(GO.x + 37, GROUND - 47 + 25, 10, ['#ffd23f', '#ffffff']); }),
+      gsayW(WT.spark1, 2400), walkG(rel(-60), rel(-52), 1), st(10, function () { GO.frame = 'gStand'; }),
+      st(300, function () { DIM.hold = 'wing'; DIM.item = { x: 26, y: 1, rows: SP.stick, spark: true }; }),
+      fr('talk', 200), dsay(WT.spark2, 2000), fr('stand', 400),
+      gsayW(WT.spark3, 3400), waitW(3200),
+      st(10, function () { DIM.item.spark = false; GO.item.spark = false; }), waitW(500),
+      st(10, function () { DIM.hold = null; DIM.item = null; GO.item = null; GO.wing = null; })
+    ].concat(bowG(), [fr('talk', 200), dsay(WT.spark4, 2400), fr('stand', 800), walkG(rel(-52), -50, -1), st(10, function () { GO.on = false; })]);
+  }
+  function gooseGift() {
+    var item = { k: 'gift', x: 32, rows: SP.gift };
+    return [
+      st(10, function () { GO.item = item; GO.wing = 'hold'; GO.iy = 31; GO.itemFront = false; }),
+      walkG(-50, rel(-52), 1), st(10, function () { GO.frame = 'gStand'; }), waitW(250)
+    ].concat(lay(item), bowG(), [
+      gsayW(WT.gift0, 3000), waitW(1300), fr('peck', 220), fr('stand', 160), fr('peck', 220),
+      st(200, function () { var g2 = props.find(function (p) { return p.k === 'gift'; }); if (g2) { g2.open = true; sparks(g2.x + 4, g2.y, 14, ['#ffd23f', '#ff4724', '#ffffff']); } DIM.frame = 'stand'; }),
+      st(10, function () { heartW(DIM.x + 8, dY(-6)); }), fr('talk', 200), dsay(WT.gift1, 3000), fr('stand', 1500),
+      walkG(rel(-52), -50, -1), st(10, function () { GO.on = false; })
+    ]);
+  }
+  var WINTER_API = {
+    wear: function (id) {
+      var s = advGet(); if (!s.skins || !s.skins[id]) return false;
+      if (id === wearId()) return true;
+      var list = dressUp(id); s.wear = id; advSet(s); WEARC = null; drawn = ''; playW(list);
+      return true;
+    },
+    unlocked: function () { WEARC = null; drawn = ''; },
+    birdRect: function () { return P.mode === 'off' ? null : bird.getBoundingClientRect(); },
+    say: function (t) { if (P.mode !== 'off' && !busyW) speak(t); },
+    hop: function () { if (P.mode === 'idle' || P.mode === 'peck') P.hop = 0.3; },
+    pic: function (id) { return compose('stand', id); },
+    frame: function (f, id, o) { return compose(f, id, o); },
+    goose: function (f, w) { return gooseW(f, w); },
+    skins: WSK
+  };
+  window.SSPET = WINTER_API;
+  // «Пойду» в дайджесте: пять прошедших мероприятий за декабрь – скин «Тусовщик» (работает на любой странице)
+  function syncGoing() {
+    if (!WINTER) return;
+    var s = advGet(), list; s.went = s.went || {}; s.skins = s.skins || { santa: 1 };
+    try { list = JSON.parse(localStorage.getItem('studsouz-going') || '[]'); } catch (e) { list = []; }
+    var today = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
+    (Array.isArray(list) ? list : []).forEach(function (x) { if (x && x.id && x.date >= '2026-12-01' && x.date <= '2026-12-31' && (x.end || x.date) <= today) s.went[x.id] = 1; });
+    var fresh = Object.keys(s.went).length >= 5 && !s.skins.party;
+    if (fresh) s.skins.party = 1;
+    advSet(s);
+    if (fresh) setTimeout(function () { if (P.mode !== 'off' && !busyW) speak(WT.party); }, 6000);
+  }
+  addEventListener('storage', function (e) { if (e.key === 'studsouz-going') syncGoing(); });
+  syncGoing();
+  function skinLine() { var k = skinOf(wearId()); return k && k.lines[WT.k] && k.lines[WT.k].length ? pick(k.lines[WT.k]) : ''; }
+  // зимой Гусь сам заходит в гости раз за визит; в скине Деда Мороза и мандарина Димуся иногда показывает фокус
+  if (NY) setTimeout(function tryGoose() {
+    if (busyW || P.mode !== 'idle' || !say.hidden || document.hidden) { setTimeout(tryGoose, 20000); return; }
+    if (!playW(pick([gooseTree, gooseSpark, gooseGift])(), true)) setTimeout(tryGoose, 30000);
+  }, 90000 + Math.random() * 90000);
+  if (WINTER) setInterval(function () {
+    var w = wearId();
+    if ((w === 'ded' || w === 'mandarin') && P.mode === 'idle' && say.hidden && !document.hidden && Math.random() < .3) playW(w === 'ded' ? staffMagic() : juggleL());
+  }, 70000);
+  (function () { var m = /[?&]goose=(tree|spark|gift)/.exec(location.search); if (m) setTimeout(function () { playW({ tree: gooseTree, spark: gooseSpark, gift: gooseGift }[m[1]](), true); }, 9000); })();
+  addEventListener('resize', function () { stageSize(); });
+  stageSize();
+
+  if (T.season) T.season.december = WT.december;
 
   /* ---------- старт ---------- */
   function intro(data) {
