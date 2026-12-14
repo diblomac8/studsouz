@@ -224,6 +224,28 @@
     {
       "date": "2026-12-15",
       "end": "",
+      "time": "14:30",
+      "title": "Лекция о мошенничестве и дропперстве \"Антифрод МГИМО 2:0\"",
+      "title_en": "",
+      "org_en": "",
+      "place_en": "",
+      "note_en": "",
+      "url": "",
+      "org": "",
+      "place": "зал 1",
+      "online": false,
+      "note": "",
+      "cat": "other",
+      "reg": {
+        "state": "none",
+        "url": "",
+        "until": ""
+      },
+      "links": []
+    },
+    {
+      "date": "2026-12-15",
+      "end": "",
       "time": "16:00",
       "title": "Open Talk с Тихоном Смыковым",
       "title_en": "",
