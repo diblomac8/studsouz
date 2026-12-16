@@ -9,7 +9,7 @@
     "name_en": "Olesya Rudakova",
     "tg": "Billy_Foxx"
   },
-  "updated": "2026-12-14",
+  "updated": "2026-12-16",
   "events": [
     {
       "date": "2026-12-14",
@@ -382,6 +382,28 @@
       "links": []
     },
     {
+      "date": "2026-12-15",
+      "end": "2026-12-21",
+      "time": "",
+      "title": "RE:PAPER - акция по сбору макулатуры",
+      "title_en": "",
+      "org_en": "",
+      "place_en": "",
+      "note_en": "",
+      "url": "https://t.me/Triversum_clubMGIMO/667",
+      "org": "Триверсум",
+      "place": "",
+      "online": false,
+      "note": "",
+      "cat": "other",
+      "reg": {
+        "state": "none",
+        "url": "",
+        "until": ""
+      },
+      "links": []
+    },
+    {
       "date": "2026-12-16",
       "end": "",
       "time": "16:00",
@@ -521,6 +543,28 @@
     },
     {
       "date": "2026-12-17",
+      "end": "",
+      "time": "16:00",
+      "title": "Встреча «Всё о правах, льготах и мерах поддержки студентов МГИМО»",
+      "title_en": "",
+      "org_en": "",
+      "place_en": "",
+      "note_en": "",
+      "url": "https://t.me/sssmgimo/187",
+      "org": "Союз Студенческих Семей",
+      "place": "523",
+      "online": false,
+      "note": "",
+      "cat": "other",
+      "reg": {
+        "state": "none",
+        "url": "",
+        "until": ""
+      },
+      "links": []
+    },
+    {
+      "date": "2026-12-17",
       "end": "2026-12-18",
       "time": "",
       "title": "V Международная научно-практическая конференция «Цифровые международные отношения 2026»",
@@ -546,28 +590,6 @@
           "url": "http://digitalmgimo.ru/"
         }
       ]
-    },
-    {
-      "date": "2026-12-18",
-      "end": "",
-      "time": "16:00",
-      "title": "Студенческая научная конференция \"Европейская оборона - 2025: стратегия, трансформация, будущее\"",
-      "title_en": "",
-      "org_en": "",
-      "place_en": "",
-      "note_en": "",
-      "url": "https://vk.ru/wall-196945199_669",
-      "org": "Европейский клуб",
-      "place": "216",
-      "online": false,
-      "note": "",
-      "cat": "talk",
-      "reg": {
-        "state": "none",
-        "url": "",
-        "until": ""
-      },
-      "links": []
     }
   ]
 }
