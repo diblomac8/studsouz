@@ -108,6 +108,28 @@
     {
       "date": "2026-12-24",
       "end": "",
+      "time": "14:30",
+      "title": "Студенческий круглый стол «América Latina en el mundo multipolar»",
+      "title_en": "",
+      "org_en": "",
+      "place_en": "",
+      "note_en": "",
+      "url": "https://t.me/c/1926279565/951",
+      "org": "Кафедра испанского языка",
+      "place": "443",
+      "online": false,
+      "note": "",
+      "cat": "other",
+      "reg": {
+        "state": "none",
+        "url": "",
+        "until": ""
+      },
+      "links": []
+    },
+    {
+      "date": "2026-12-24",
+      "end": "",
       "time": "16:30",
       "title": "Разговорный клуб \"Weihnachten ist hier\"",
       "title_en": "",
