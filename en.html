@@ -1328,7 +1328,19 @@ html.voting .bf-tick{display:none!important}
 .pet-gift{position:absolute;left:0;top:0;pointer-events:none}
 .pet-gift.pop{animation:pet-pop .32s steps(4,end)}
 .pet-gift.gone{opacity:0;transition:opacity .5s steps(4,end)}
-</style>
+/* friends navigation */
+@media(max-width:950px){.nav .nav-links{gap:12px}.nav .nav-links a{letter-spacing:0}}
+@media(max-width:799px){.nav .nav-links li.hm{display:none}}
+@media(max-width:520px){
+.nav .wrap{gap:5px}.nav .mark .logo{height:27px}
+.nav .nav-links{display:grid;grid-template-columns:auto auto auto;gap:0 10px;align-items:center}
+.nav .nav-links .dg-li,.nav .nav-links .friends-link{grid-column:1;grid-row:1}
+.nav .nav-links .friends-link{grid-row:2}
+.nav .nav-links li:has(.lang){grid-column:2;grid-row:1/3}
+.nav .nav-links li:has(.nav-cta){grid-column:3;grid-row:1/3}
+.nav .nav-links a{font-size:11px}.nav .nav-links li:is(.dg-li,.friends-link) a{display:block;padding:8px 0}
+.nav .nav-cta{padding:11px 6px}.nav .lang{min-width:32px}
+}</style>
 </head>
 <body>
 <div class="aura" aria-hidden="true"><i></i><i></i></div>
@@ -1340,6 +1352,7 @@ html.voting .bf-tick{display:none!important}
     <ul class="nav-links">
       <li class="hm"><a href="#chair">Team</a></li>
       <li class="hm"><a href="#projects">Projects</a></li>
+      <li class="friends-link"><a href="friends-en.html">StudFriends</a></li>
       <li class="dg-li"><a href="digest-en.html">Events</a></li>
       <li><a class="lang" href="index.html" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a></li>
       <li><a class="nav-cta" href="#join">Join</a></li>
