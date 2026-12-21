@@ -9,201 +9,13 @@
     "name_en": "Olesya Rudakova",
     "tg": "Billy_Foxx"
   },
-  "updated": "2026-12-16",
+  "updated": "2026-12-21",
   "events": [
     {
-      "date": "2026-12-14",
-      "end": "",
-      "time": "16:00",
-      "title": "Новогодний квиз ВТБ",
-      "title_en": "",
-      "org_en": "",
-      "place_en": "",
-      "note_en": "",
-      "url": "https://t.me/oeconomicus/4183",
-      "org": "Экономический клуб OECONOMICUS им. А.В. Макаренко",
-      "place": "ауд. 1077 (коворкинг МЭО)",
-      "online": false,
-      "note": "",
-      "cat": "contest",
-      "reg": {
-        "state": "open",
-        "url": "https://changellenge.com/tpage/vtb-reg-mero/",
-        "until": ""
-      },
-      "links": []
-    },
-    {
-      "date": "2026-12-14",
-      "end": "",
-      "time": "16:00",
-      "title": "Встреча с представителем Министерства иностранных дел Николаем Николаевичем Макаровым",
-      "title_en": "",
-      "org_en": "",
-      "place_en": "",
-      "note_en": "",
-      "url": "https://t.me/kvprmgimo/690",
-      "org": "Клуб внешней политики",
-      "place": "215",
-      "online": false,
-      "note": "",
-      "cat": "talk",
-      "reg": {
-        "state": "none",
-        "url": "",
-        "until": ""
-      },
-      "links": [
-        {
-          "label": "ВКонтакте",
-          "label_en": "",
-          "url": "https://m.vk.ru/wall-42940626_2576"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-14",
-      "end": "",
-      "time": "16:00",
-      "title": "Спектакль Театра КГИ «Weihnachtsengel»",
-      "title_en": "",
-      "org_en": "",
-      "place_en": "",
-      "note_en": "",
-      "url": "https://vk.ru/wall-105243335_5977",
-      "org": "Клуб германских исследований",
-      "place": "Малая сцена",
-      "online": false,
-      "note": "",
-      "cat": "culture",
-      "reg": {
-        "state": "none",
-        "url": "",
-        "until": ""
-      },
-      "links": []
-    },
-    {
-      "date": "2026-12-14",
-      "end": "",
-      "time": "17:30",
-      "title": "Лекция «Диалог с дипломатом: профессия изнутри» с Владимиром Романовичем Машкиным",
-      "title_en": "",
-      "org_en": "",
-      "place_en": "",
-      "note_en": "",
-      "url": "https://t.me/MGIMO_Diplomatic_club/855",
-      "org": "Дипломатический клуб им А.Г. Карлова",
-      "place": "215",
-      "online": false,
-      "note": "Ссылка на регистрацию для студентов МГИМО (включая филиалы)",
-      "cat": "talk",
-      "reg": {
-        "state": "open",
-        "url": "https://docs.google.com/forms/d/e/1FAIpQLSdnM1Scv9KhLPpMdjndVXvBRkvY0lkfnk_I5WhZK2geT3r_vg/viewform?usp=publish-editor",
-        "until": ""
-      },
-      "links": []
-    },
-    {
-      "date": "2026-12-14",
-      "end": "2026-12-21",
+      "date": "2026-12-21",
+      "end": "2027-01-12",
       "time": "",
-      "title": "XVII ежегодная благотворительная акция МГИМО «Стань Дедом Морозом»",
-      "title_en": "",
-      "org_en": "",
-      "place_en": "",
-      "note_en": "",
-      "url": "https://t.me/studsouzmgimo/10882",
-      "org": "Студенческий союз совместно с храмом Александра Невского при МГИМО и Синодальным отделом по благотворительности РПЦ",
-      "place": "",
-      "online": false,
-      "note": "",
-      "cat": "volunteer",
-      "reg": {
-        "state": "none",
-        "url": "",
-        "until": ""
-      },
-      "links": []
-    },
-    {
-      "date": "2026-12-14",
-      "end": "",
-      "time": "",
-      "title": "Кейс-чемпионат МИЭП МГИМО и Газпромбанка (защита проектов)",
-      "title_en": "",
-      "org_en": "",
-      "place_en": "",
-      "note_en": "",
-      "url": "https://t.me/miep_mgimo/3355",
-      "org": "МИЭП и клуб «Мировая Энергетическая политика»",
-      "place": "",
-      "online": false,
-      "note": "",
-      "cat": "contest",
-      "reg": {
-        "state": "closed",
-        "url": "",
-        "until": ""
-      },
-      "links": []
-    },
-    {
-      "date": "2026-12-14",
-      "end": "2026-12-20",
-      "time": "",
-      "title": "Традиционная новогодняя благотворительная акция",
-      "title_en": "",
-      "org_en": "",
-      "place_en": "",
-      "note_en": "",
-      "url": "https://t.me/letstalkmgimo/3405",
-      "org": "Let's Talk MGIMO совместно с Молодёжным советом при Уполномоченном по правам человека в РФ",
-      "place": "",
-      "online": false,
-      "note": "",
-      "cat": "volunteer",
-      "reg": {
-        "state": "none",
-        "url": "",
-        "until": ""
-      },
-      "links": []
-    },
-    {
-      "date": "2026-12-14",
-      "end": "2026-12-20",
-      "time": "",
-      "title": "Открытие выставки живописных работ \"СВОЙ ВЗГЛЯД\"",
-      "title_en": "",
-      "org_en": "",
-      "place_en": "",
-      "note_en": "",
-      "url": "https://t.me/da_mid_museumfriendsclub/2927",
-      "org": "Сообщество Музея ДА МГИМО МИД России",
-      "place": "Музей международного этикета и культуры (корпус на ул. Остоженка)",
-      "online": false,
-      "note": "Экскурсии проводятся по предварительной записи по тел. 89778877079",
-      "cat": "culture",
-      "reg": {
-        "state": "none",
-        "url": "",
-        "until": ""
-      },
-      "links": [
-        {
-          "label": "ВКонтакте",
-          "label_en": "",
-          "url": "https://vk.ru/wall-188520100_1710"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-14",
-      "end": "",
-      "time": "",
-      "title": "Открытие регистрации на IV Всероссийский кейс-чемпионат по правам человека",
+      "title": "Регистрация на IV Всероссийский кейс-чемпионат по правам человека",
       "title_en": "",
       "org_en": "",
       "place_en": "",
@@ -213,7 +25,7 @@
       "place": "",
       "online": false,
       "note": "",
-      "cat": "contest",
+      "cat": "other",
       "reg": {
         "state": "open",
         "url": "https://hrchamp.ru/",
@@ -222,224 +34,20 @@
       "links": []
     },
     {
-      "date": "2026-12-15",
+      "date": "2026-12-21",
       "end": "",
-      "time": "14:30",
-      "title": "Лекция о мошенничестве и дропперстве \"Антифрод МГИМО 2:0\"",
-      "title_en": "",
-      "org_en": "",
-      "place_en": "",
-      "note_en": "",
-      "url": "https://t.me/mgimo_direct/11421",
-      "org": "",
-      "place": "зал 1",
-      "online": false,
-      "note": "",
-      "cat": "other",
-      "reg": {
-        "state": "none",
-        "url": "",
-        "until": ""
-      },
-      "links": []
-    },
-    {
-      "date": "2026-12-15",
-      "end": "",
-      "time": "16:00",
-      "title": "Open Talk с Тихоном Смыковым",
-      "title_en": "",
-      "org_en": "",
-      "place_en": "",
-      "note_en": "",
-      "url": "https://t.me/bcmgimo/2951",
-      "org": "Бизнес-клуб",
-      "place": "214",
-      "online": false,
-      "note": "",
-      "cat": "talk",
-      "reg": {
-        "state": "open",
-        "url": "https://t.me/bc_mgimo_bot?start=reg_25",
-        "until": ""
-      },
-      "links": []
-    },
-    {
-      "date": "2026-12-15",
-      "end": "",
-      "time": "16:00",
-      "title": "MGIMO-Oxford-Hogwarts Transit – 5 year anniversary of The English Speaking Club",
-      "title_en": "",
-      "org_en": "",
-      "place_en": "",
-      "note_en": "",
-      "url": "",
-      "org": "English Speaking Club (при кафедре английского языка №2)",
-      "place": "Малая сцена",
-      "online": false,
-      "note": "",
-      "cat": "other",
-      "reg": {
-        "state": "none",
-        "url": "",
-        "until": ""
-      },
-      "links": []
-    },
-    {
-      "date": "2026-12-15",
-      "end": "",
-      "time": "16:00",
-      "title": "IX Студенческая конференция «Риски ESG-трансформации в странах БРИКС»",
-      "title_en": "",
-      "org_en": "",
-      "place_en": "",
-      "note_en": "",
-      "url": "https://t.me/mgimo_goes_green/1573",
-      "org": "Экологический клуб MGIMO Goes Green",
-      "place": "442",
-      "online": false,
-      "note": "",
-      "cat": "talk",
-      "reg": {
-        "state": "closed",
-        "url": "",
-        "until": ""
-      },
-      "links": [
-        {
-          "label": "ВКонтакте",
-          "label_en": "",
-          "url": "https://vk.ru/wall-33734192_5567"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-15",
-      "end": "",
-      "time": "16:00",
-      "title": "Встреча китайского разговорного клуба «Новый год в России и Китае: как мы его празднуем»",
-      "title_en": "",
-      "org_en": "",
-      "place_en": "",
-      "note_en": "",
-      "url": "https://t.me/ccmgimo/1372",
-      "org": "Китайский Клуб НСО МГИМО",
-      "place": "206",
-      "online": false,
-      "note": "",
-      "cat": "talk",
-      "reg": {
-        "state": "none",
-        "url": "",
-        "until": ""
-      },
-      "links": []
-    },
-    {
-      "date": "2026-12-15",
-      "end": "",
-      "time": "16:30",
-      "title": "Студенческая научно-практическая конференция «Синяя экономика в Арктике»",
-      "title_en": "",
-      "org_en": "",
-      "place_en": "",
-      "note_en": "",
-      "url": "https://t.me/miep_mgimo/3359",
-      "org": "МИЭП МГИМО и научный студенческий клуб «Арктика»",
-      "place": "216",
-      "online": false,
-      "note": "",
-      "cat": "talk",
-      "reg": {
-        "state": "closed",
-        "url": "",
-        "until": ""
-      },
-      "links": []
-    },
-    {
-      "date": "2026-12-15",
-      "end": "2026-12-17",
       "time": "",
-      "title": "VII Международная научная студенческая конференция «Актуальные вопросы функционирования интеграционных объединений: право и практика»",
+      "title": "Старт отбора на 38-ю Российско-японскую студенческую конференцию",
       "title_en": "",
       "org_en": "",
       "place_en": "",
       "note_en": "",
-      "url": "https://t.me/law_club_mgimo/1523",
-      "org": "Юридический клуб",
-      "place": "Уточняется",
-      "online": false,
-      "note": "",
-      "cat": "talk",
-      "reg": {
-        "state": "closed",
-        "url": "",
-        "until": ""
-      },
-      "links": []
-    },
-    {
-      "date": "2026-12-15",
-      "end": "2026-12-21",
-      "time": "",
-      "title": "RE:PAPER - акция по сбору макулатуры",
-      "title_en": "",
-      "org_en": "",
-      "place_en": "",
-      "note_en": "",
-      "url": "https://t.me/Triversum_clubMGIMO/667",
-      "org": "Триверсум",
+      "url": "https://t.me/japanclubmgimo/1655",
+      "org": "Японский клуб",
       "place": "",
       "online": false,
       "note": "",
-      "cat": "other",
-      "reg": {
-        "state": "none",
-        "url": "",
-        "until": ""
-      },
-      "links": []
-    },
-    {
-      "date": "2026-12-16",
-      "end": "",
-      "time": "16:00",
-      "title": "Traditional Let’s Talk Conference",
-      "title_en": "",
-      "org_en": "",
-      "place_en": "",
-      "note_en": "",
-      "url": "https://t.me/letstalkmgimo/3379",
-      "org": "Let's Talk MGIMO",
-      "place": "314",
-      "online": false,
-      "note": "",
       "cat": "talk",
-      "reg": {
-        "state": "none",
-        "url": "",
-        "until": ""
-      },
-      "links": []
-    },
-    {
-      "date": "2026-12-16",
-      "end": "",
-      "time": "16:00",
-      "title": "Вечер Азии в МГИМО: От Токио до Улан-Батора",
-      "title_en": "",
-      "org_en": "",
-      "place_en": "",
-      "note_en": "",
-      "url": "https://t.me/koreanclubMGIMO/1109",
-      "org": "Корейский, Японский и Монгольский клубы",
-      "place": "Малая сцена КЦ",
-      "online": false,
-      "note": "",
-      "cat": "other",
       "reg": {
         "state": "none",
         "url": "",
@@ -449,65 +57,21 @@
         {
           "label": "ВКонтакте",
           "label_en": "",
-          "url": "https://vk.ru/wall-62575051_4366"
+          "url": "https://vk.ru/wall-62575051_4391"
         }
       ]
     },
     {
-      "date": "2026-12-16",
-      "end": "",
-      "time": "16:00",
-      "title": "Спектакль «Тихий подвиг ликвидаторов»",
-      "title_en": "",
-      "org_en": "",
-      "place_en": "",
-      "note_en": "",
-      "url": "https://t.me/mgimopeaceatom/273",
-      "org": "Клуб Мирного Атома",
-      "place": "Дипломатическая академия МГИМО МИД России, ауд. 353.",
-      "online": false,
-      "note": "Для студентов и работников Дипломатической академии и МГИМО МИД России регистрация продлится до 15 декабря; для внешних гостей – закрыта.",
-      "cat": "culture",
-      "reg": {
-        "state": "open",
-        "url": "https://forms.yandex.ru/u/6b1404a2b9e5ca93ebfeffa0",
-        "until": "15 декабря"
-      },
-      "links": []
-    },
-    {
-      "date": "2026-12-16",
-      "end": "",
-      "time": "16:00",
-      "title": "PR-чаепитие",
-      "title_en": "",
-      "org_en": "",
-      "place_en": "",
-      "note_en": "",
-      "url": "https://t.me/prmgimo/323",
-      "org": "Кафедра Рекламы и связей с общественностью",
-      "place": "Зал 6",
-      "online": false,
-      "note": "",
-      "cat": "other",
-      "reg": {
-        "state": "none",
-        "url": "",
-        "until": ""
-      },
-      "links": []
-    },
-    {
-      "date": "2026-12-16",
+      "date": "2026-12-22",
       "end": "",
       "time": "18:00",
-      "title": "Открытая лекция Анастасии Нефёдовой «Художник по костюмам. Проект от задумки до реализации»",
+      "title": "Открытая лекция Людмилы Кукобы",
       "title_en": "",
       "org_en": "",
       "place_en": "",
       "note_en": "",
-      "url": "https://vk.ru/wall-68349124_2373",
-      "org": "Школа бизнеса и международных компетенций",
+      "url": "https://vk.ru/wall-68349124_2376",
+      "org": "Школа бизнеса и международных компетенций МГИМО",
       "place": "216",
       "online": false,
       "note": "",
@@ -520,76 +84,76 @@
       "links": []
     },
     {
-      "date": "2026-12-17",
+      "date": "2026-12-23",
       "end": "",
-      "time": "13:30–16:00",
-      "title": "Мероприятие «Встреча памяти А.Г. Карлова и А.И. Мацегоры»",
+      "time": "11:00",
+      "title": "XI Московская международная научно-практическая конференция по политическим рискам и прогнозированию «Международная неопределенность 2027»",
       "title_en": "",
       "org_en": "",
       "place_en": "",
       "note_en": "",
-      "url": "https://t.me/MGIMO_Diplomatic_club/853",
-      "org": "Кафедра дипломатии МГИМО и Молодежное представительство по сотрудничеству с Фондом памяти А.Г. Карлова (при Дипломатическом клубе МГИМО)",
-      "place": "443",
+      "url": "https://t.me/facultetMO/3559",
+      "org": "Факультет МО",
+      "place": "423",
       "online": false,
       "note": "",
       "cat": "talk",
       "reg": {
         "state": "open",
-        "url": "https://docs.google.com/forms/d/e/1FAIpQLSeD5uhP3z0CnGPcb0WGjxISxU7u-nyiphm7q38aUr5zf5R44w/viewform?usp=publish-editor",
+        "url": "https://forms.gle/wz2nsMUwmmxmJa3B9",
         "until": ""
       },
       "links": []
     },
     {
-      "date": "2026-12-17",
+      "date": "2026-12-24",
       "end": "",
-      "time": "16:00",
-      "title": "Встреча «Всё о правах, льготах и мерах поддержки студентов МГИМО»",
+      "time": "16:30",
+      "title": "Разговорный клуб \"Weihnachten ist hier\"",
       "title_en": "",
       "org_en": "",
       "place_en": "",
       "note_en": "",
-      "url": "https://t.me/sssmgimo/187",
-      "org": "Союз Студенческих Семей",
-      "place": "523",
+      "url": "https://vk.ru/wall-105243335_6067",
+      "org": "Клуб германских исследований",
+      "place": "2120",
       "online": false,
       "note": "",
       "cat": "other",
       "reg": {
-        "state": "none",
-        "url": "",
-        "until": ""
-      },
-      "links": []
-    },
-    {
-      "date": "2026-12-17",
-      "end": "2026-12-18",
-      "time": "",
-      "title": "V Международная научно-практическая конференция «Цифровые международные отношения 2026»",
-      "title_en": "",
-      "org_en": "",
-      "place_en": "",
-      "note_en": "",
-      "url": "https://t.me/cognitive_club_mgimo/583",
-      "org": "Клуб когнитивных исследований",
-      "place": "",
-      "online": false,
-      "note": "Программа и регистрация: digitalmgimo.ru",
-      "cat": "talk",
-      "reg": {
         "state": "open",
-        "url": "",
+        "url": "https://forms.yandex.ru/u/6b255945aeb3527022eac0c1/",
         "until": ""
       },
       "links": [
         {
-          "label": "Ссылка",
-          "label_en": "Link",
-          "url": "http://digitalmgimo.ru/"
+          "label": "Регистрация",
+          "label_en": "Registration",
+          "url": "https://vk.ru/away.php?to=https%3A%2F%2Fforms.yandex.ru%2Fu%2F6b255945aeb3527022eac0c1&utf=1"
         }
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "end": "",
+      "time": "18:00",
+      "title": "Турнир по Hearts of Iron 4",
+      "title_en": "",
+      "org_en": "",
+      "place_en": "",
+      "note_en": "",
+      "url": "https://t.me/mniz_mgimo/49",
+      "org": "МНИЦ \"Национальная безопасность России\"",
+      "place": "онлайн",
+      "online": true,
+      "note": "",
+      "cat": "sport",
+      "reg": {
+        "state": "open",
+        "url": "https://docs.google.com/forms/d/e/1FAIpQLSdOk1oSgcvH_G5BUTf73LWzhBFyd4pH2N2fLno-64XEZILaTg/viewform",
+        "until": ""
+      },
+      "links": []
     }
   ]
 }
