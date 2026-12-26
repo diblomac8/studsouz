@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cxuVzeUiRnpL5dZ8Tz2tIlDNlDLI8YRm70EZ4+moDVA=' 'sha256-aqVQUEcY5S03kBZSMGtHtbMVbn/2fbfoME76EbCu79o=' 'sha256-mwmMovHJF9ERb0CRGOLWKBwG6Ms9aYQEgPB2ZaTSVYI=' 'sha256-CiEe6H2J5vuMmSC0Aol4oNodsSw0M3JIO7gbILXdCo8='; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cxuVzeUiRnpL5dZ8Tz2tIlDNlDLI8YRm70EZ4+moDVA=' 'sha256-aqVQUEcY5S03kBZSMGtHtbMVbn/2fbfoME76EbCu79o=' 'sha256-Vnv9VojpX/HRRFTAqvV45qrPn1kSAzeWVBEdaAIuK+8=' 'sha256-CiEe6H2J5vuMmSC0Aol4oNodsSw0M3JIO7gbILXdCo8='; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StudFriends – MGIMO Student Union</title>
 <meta name="description" content="Explore MGIMO student organizations, discover their projects and get in touch with their teams.">
@@ -3550,6 +3550,29 @@ if (typeof module !== 'undefined') module.exports = DG;
   var ADVK = 'ss-advent';
   function advGet() { return ADVS.load(); }
   function advSet(s) { ADVS.save(s); }
+  (function () {
+    var params = new URLSearchParams(location.search);
+    if (params.get('from') !== 'advent28') return;
+    var state = advGet();
+    if (!state.opened || !state.opened[28]) return;
+    if (!state.task[28]) {
+      state.task[28] = 1;
+      state.letters[28] = 1;
+      advSet(state);
+    }
+    var en = document.documentElement.lang === 'en';
+    var note = document.createElement('p');
+    note.className = 'dg-intro';
+    note.setAttribute('role', 'status');
+    note.textContent = en ? 'Letter L added to your telegram! ' : 'Буква «Л» уже в твоей телеграмме! ';
+    var back = document.createElement('a');
+    var preview = ADVS.dev && Number(params.get('advent'));
+    back.href = (en ? 'en.html' : 'index.html') + (preview ? '?advent=' + preview : '') + '#dekabr';
+    back.textContent = en ? 'Back to the calendar' : 'Вернуться к календарю';
+    note.appendChild(back);
+    document.querySelector('.listing .dg-head').appendChild(note);
+  })();
+
   var skinOf = function (id) { return WSK.find(function (s) { return s.id === id; }); };
   // какой наряд на Димусе: выбранный в гардеробе календаря, в новогодние дни по умолчанию колпак Санты
   var WEARC = null;
