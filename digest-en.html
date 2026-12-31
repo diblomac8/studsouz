@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-q43+E5gmFxyiLX0ydXPd7ELmS/wOwYAZy2cJ1EtsMPM=' 'sha256-c3GVrEXTH3b08NqmQ69XUYyEi3GXF+jepk8pozBG9ho=' 'sha256-7wU/AaE0JSMbZSuRAVmtwqOxyAAxngO6TnVjmKUfrLg=' 'sha256-SVr9+h5E/ySNIfDnJ3WLM39YNsZpAwDxgKtghgBYlk4=' 'sha256-fIrxtiGhtlKs3vF4i8kPtiw29ReYX5tfhs6GTJtG1lg=' 'sha256-U1AwtSCjq2PmNqAIZxFXPIZP8FK3nGi9zSKTR55GEFQ=' 'sha256-CiEe6H2J5vuMmSC0Aol4oNodsSw0M3JIO7gbILXdCo8='; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-q43+E5gmFxyiLX0ydXPd7ELmS/wOwYAZy2cJ1EtsMPM=' 'sha256-c3GVrEXTH3b08NqmQ69XUYyEi3GXF+jepk8pozBG9ho=' 'sha256-7wU/AaE0JSMbZSuRAVmtwqOxyAAxngO6TnVjmKUfrLg=' 'sha256-SVr9+h5E/ySNIfDnJ3WLM39YNsZpAwDxgKtghgBYlk4=' 'sha256-uadlZiCb9p5/tyEkjRyWVhbHulf3WiAOMCO1HnU/vQo=' 'sha256-U1AwtSCjq2PmNqAIZxFXPIZP8FK3nGi9zSKTR55GEFQ=' 'sha256-CiEe6H2J5vuMmSC0Aol4oNodsSw0M3JIO7gbILXdCo8='; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Events digest – MGIMO Student Union</title>
 <meta name="description" content="This week&#x27;s events from MGIMO student organisations: talks, games, sport, trips. Updated weekly.">
@@ -3296,12 +3296,15 @@ var PET_TIPS={"gPlate1": [34, 27], "gPlate2": [35, 32], "gPlate3": [34, 38]};var
     var key = [frame, id, o.hold || '', o.only || '', o.flip ? 'f' : '', o.ph == null ? '' : o.ph].join('/');
     if (CMP[key]) return CMP[key];
     var k = skinOf(id) || PLAIN, base = PET_FR[frame].split('|'), h = headOf(base), dx = Math.round(h.x - 19), dy = h.y - 1;
-    var wing = WINGS[o.hold || (k.hold ? 'wing' : '')], rows = base;
+    var staff = id === 'ded' && k.hold && !o.hold;
+    var wing = WINGS[o.hold || (k.hold && !staff ? 'wing' : '')], rows = base;
     if (wing) { var bbw = bodyBox(rows), g0 = rows.map(function (r, y) { return r.split('').map(function (c, x) { return y > bbw.bt && y < bbw.last && x >= 7 && x <= 16 && (c === 'G' || c === 'D') ? 'L' : c; }); }); wing.rows.forEach(function (r, y) { for (var x = 0; x < r.length; x++) if (r[x] !== '.' && g0[wing.y + y]) g0[wing.y + y][wing.x + x] = r[x]; }); rows = g0.map(function (r) { return r.join(''); }); }
     if (k.body && BODY[k.body]) rows = BODY[k.body](rows, o);
     if (k.scarf) rows = scarfW(rows, k.scarf[0], k.scarf[1], k);
     if (k.body === 'snow') rows = rows.map(function (r) { return r.replace(/[LHGDNnPE]/g, function (c) { return SNOW[c]; }); });
     var g = []; for (var i = 0; i < 28; i++) { g.push([]); for (var j = 0; j < 28; j++) g[i].push('.'); }
+    // The staff stands behind the tail. Keep the original folded wing in every frame.
+    if (staff && o.only !== 'base') put({ x: 0, y: k.hold.y, rows: k.hold.rows.split('|') }, 0, 0);
     if (o.only !== 'parts') rows.forEach(function (r, y) { for (var x = 0; x < 28; x++) if (r[x] && r[x] !== '.') g[y + TOPR][x] = r[x]; });
     function put(p, ox, oy) { p.rows.forEach(function (r, y) { for (var x = 0; x < r.length; x++) { var X = p.x + x + ox, Y = p.y + y + TOPR + oy; if (r[x] !== '.' && X >= 0 && X < 28 && Y >= 0 && Y < 28) g[Y][X] = r[x]; } }); }
     if (o.only !== 'base') {
@@ -3314,9 +3317,8 @@ var PET_TIPS={"gPlate1": [34, 27], "gPlate2": [35, 32], "gPlate3": [34, 38]};var
         if (p.fix) { put(p, 0, 0); return; }   // висит сам по себе: не идёт ни за головой, ни за телом
         var body = p.y >= 6, po = p.pom && POMOFF[frame] || [0, 0], bdy = Math.max(-3, Math.min(3, bodyBox(base).dy)); put(p, (body ? 0 : dx) + po[0], (body ? bdy : dy) + po[1]);
       });
-      if (k.hold && !o.hold) {
+      if (k.hold && !o.hold && !staff) {
         put({ x: k.hold.x, y: k.hold.y, rows: k.hold.rows.split('|') }, 0, 0);
-        // крыло обхватывает посох: перья крыла рисуем поверх древка
         if (wing) wing.rows.forEach(function (r, y) { for (var x = 0; x < r.length; x++) { var Y = wing.y + y, X = wing.x + x; if (r[x] !== '.' && rows[Y] && X < 28) g[Y + TOPR][X] = rows[Y][X]; } });
       }
       if (k.anim && ANIMFX[k.anim]) ANIMFX[k.anim](g, o.ph == null ? 4 : o.ph, dx, dy);
@@ -3460,7 +3462,7 @@ var PET_TIPS={"gPlate1": [34, 27], "gPlate2": [35, 32], "gPlate3": [34, 38]};var
     if (cream) { var cb = SP.cream[cream - 1]; if (squish) cb = cb.slice(1); blitW(sg, cb, DIM.x - 2, dY(5) - cb.length + 1); }
     if (FLY) blitW(sg, FLY.rows, Math.round(FLY.x), Math.round(FLY.y));
     if (cherry) blitW(sg, Math.floor(nowW / 110) % 2 ? SP.cherry : SP.cherryB, Math.round(cherry.x), Math.round(cherry.y));
-    if (glow) { var gx2 = dX(25), gy2 = dY(-6); sg.fillStyle = ['#c9cfee', '#ffffff', '#9fe7ff'][Math.floor(nowW / 90) % 3]; [[-2, 0], [2, 0], [0, -2], [0, 2], [-1, -1], [1, 1], [1, -1], [-1, 1]].forEach(function (d) { sg.fillRect(gx2 + d[0], gy2 + d[1], 1, 1); }); }
+    if (glow) { var gx2 = dX(2), gy2 = dY(-6); sg.fillStyle = ['#c9cfee', '#ffffff', '#9fe7ff'][Math.floor(nowW / 90) % 3]; [[-2, 0], [2, 0], [0, -2], [0, 2], [-1, -1], [1, 1], [1, -1], [-1, 1]].forEach(function (d) { sg.fillRect(gx2 + d[0], gy2 + d[1], 1, 1); }); }
     parts.forEach(function (p) {
       sg.globalAlpha = Math.max(0, Math.min(1, p.life / p.max * 1.5));
       if (p.rows) blitW(sg, p.rows, Math.round(p.x), Math.round(p.y)); else { sg.fillStyle = p.c; sg.fillRect(Math.round(p.x), Math.round(p.y), 1, 1); }
@@ -3619,7 +3621,7 @@ var PET_TIPS={"gPlate1": [34, 27], "gPlate2": [35, 32], "gPlate3": [34, 38]};var
   function staffMagic() {
     return [
       st(400, function () { glow = 1; DIM.frame = 'stand'; }, function (p) { DIM.lift = Math.round(2 * p); }),
-      st(900, null, function () { if (Math.random() < .6) parts.push({ orbit: 1, cx: dX(25), cy: dY(-6), rx: 3 + Math.random() * 3, ry: 2, a: Math.random() * 6.283, w: .02, vy: -.35, x: 0, y: 0, c: pick(['#ffffff', '#9fe7ff', '#ffd23f']), life: 900, max: 900 }); }),
+      st(900, null, function () { if (Math.random() < .6) parts.push({ orbit: 1, cx: dX(2), cy: dY(-6), rx: 3 + Math.random() * 3, ry: 2, a: Math.random() * 6.283, w: .02, vy: -.35, x: 0, y: 0, c: pick(['#ffffff', '#9fe7ff', '#ffd23f']), life: 900, max: 900 }); }),
       st(350, function () { boom(DIM.x - 40, 12, ['#ffd23f', '#ffffff']); }), st(350, function () { boom(DIM.x - 6, 6, ['#9fe7ff', '#ffffff']); }), st(500, function () { boom(DIM.x - 22, 20, ['#ff4724', '#ffd23f']); }),
       st(10, function () { goldRain(); DIM.lift = 0; }),
       dsay(WT.staff, 4200), st(1800, null, function (p) { if (p > .9) glow = 0; })
