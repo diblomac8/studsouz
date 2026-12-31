@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cxuVzeUiRnpL5dZ8Tz2tIlDNlDLI8YRm70EZ4+moDVA=' 'sha256-aqVQUEcY5S03kBZSMGtHtbMVbn/2fbfoME76EbCu79o=' 'sha256-yU4muG9Xeq4aAVuEtLFh1zkrW8/uCMEexrpjVRtaqDw=' 'sha256-CiEe6H2J5vuMmSC0Aol4oNodsSw0M3JIO7gbILXdCo8='; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cxuVzeUiRnpL5dZ8Tz2tIlDNlDLI8YRm70EZ4+moDVA=' 'sha256-aqVQUEcY5S03kBZSMGtHtbMVbn/2fbfoME76EbCu79o=' 'sha256-QeBwlgCSoIHa1hEBhIy+X8x/4GMzRDt+uhLKc9leBYE=' 'sha256-CiEe6H2J5vuMmSC0Aol4oNodsSw0M3JIO7gbILXdCo8='; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StudFriends – MGIMO Student Union</title>
 <meta name="description" content="Explore MGIMO student organizations, discover their projects and get in touch with their teams.">
@@ -994,16 +994,20 @@ html.ss-winter .pet-stage{border-bottom-color:#f1f3ff}
 .pet-gift.gone{opacity:0;transition:opacity .5s steps(4,end)}
 /* friends navigation */
 @media(max-width:950px){.nav .nav-links{gap:12px}.nav .nav-links a{letter-spacing:0}}
-@media(max-width:799px){.nav .nav-links li.hm{display:none}}
-@media(max-width:520px){
-.nav .wrap{gap:5px}.nav .mark .logo{height:27px}
-.nav .nav-links{display:grid;grid-template-columns:auto auto auto;gap:0 10px;align-items:center}
-.nav .nav-links .dg-li,.nav .nav-links .friends-link{grid-column:1;grid-row:1}
-.nav .nav-links .friends-link{grid-row:2}
-.nav .nav-links li:has(.lang){grid-column:2;grid-row:1/3}
-.nav .nav-links li:has(.nav-cta){grid-column:3;grid-row:1/3}
-.nav .nav-links a{font-size:11px}.nav .nav-links li:is(.dg-li,.friends-link) a{display:block;padding:8px 0}
-.nav .nav-cta{padding:11px 6px}.nav .lang{min-width:32px}
+@media(max-width:799px){
+  .nav .nav-links li.hm{display:none}
+  .nav:not(.solid){background:linear-gradient(to bottom,rgba(6,8,28,.84),rgba(6,8,28,.55) 78%,transparent)}
+  .nav .wrap{padding-inline:max(3vw,env(safe-area-inset-left,0px)) max(3vw,env(safe-area-inset-right,0px));gap:1.5vw}
+  .nav .mark{min-height:44px}
+  .nav .mark .logo{height:clamp(22px,7vw,34px)}
+  .nav .nav-links{flex:1;justify-content:space-between;gap:1.8vw}
+  .nav .nav-links li:not(.hm){display:flex;align-items:center}
+  .nav .nav-links a{white-space:nowrap;display:inline-flex;justify-content:center;align-items:center;min-height:44px;font-size:clamp(10px,2.9vw,12px)}
+  .nav .nav-links li:is(.dg-li,.friends-link){flex:1 0 auto;max-width:175px}
+  .nav .nav-links li:is(.dg-li,.friends-link) a{width:100%;padding:0;color:var(--paper);font-weight:700;text-transform:none;font-size:clamp(11px,3.2vw,14px)}
+  .nav .nav-links li:is(.dg-li,.friends-link) a:is(:hover,[aria-current="page"]){color:var(--neon)}
+  .nav .nav-cta{padding:0 clamp(4px,calc(7vw - 18px),16px)}
+  .nav .lang{min-width:clamp(34px,10.5vw,44px)}
 }/* СтудДрузья. Сетка и шапка на основе дайджеста, знаки в стиле блока «Команда». */
 .friends .dg-head{padding-bottom:clamp(28px,4vw,48px)}
 .friends .dg-week{
@@ -2721,7 +2725,7 @@ if (typeof module !== 'undefined') module.exports = DG;
     raf = 0;
     if (P.mode === 'off' || document.hidden) return;
     var dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0; lastTs = ts;
-    tick(dt); draw();
+    tick(dt); staffTick(dt); draw();
     raf = requestAnimationFrame(frame);
   }
   function run() { if (!raf && !document.hidden && P.mode !== 'off') { lastTs = 0; raf = requestAnimationFrame(frame); } }
@@ -3726,9 +3730,10 @@ if (typeof module !== 'undefined') module.exports = DG;
     high: { x: 14, y: -1, rows: ['......KK.', '.....KLDK', '.....KLDK', '....KLGDK', '....KLGK.', '....KLDK.', '...KLGDK.', '...KLGDK.', '..KLGDK..', '..KLGDK..', '.KLGGDK..', 'KLLGDK...', 'KLGGDK...', 'KLGDDK...', '.KKKK....'] }
   };
   var TOPR = 8, CMP = {};
+  var farWing = [".......KKKK", ".....KKRRRRR", "...KKRRRRRRRR", ".KKrrRRrrrrRRR", "KrrrrRRRRRrrrr", "KrrrKKRRRRRRRR", ".KKK..KRRRRRRR"];
   function compose(frame, id, o) {
     o = o || {};
-    var key = [frame, id, o.hold || '', o.only || '', o.flip ? 'f' : '', o.ph == null ? '' : o.ph].join('/');
+    var key = [frame, id, o.raise || 0, o.hold || '', o.only || '', o.flip ? 'f' : '', o.ph == null ? '' : o.ph].join('/');
     if (CMP[key]) return CMP[key];
     var k = skinOf(id) || PLAIN, base = PET_FR[frame].split('|'), h = headOf(base), dx = Math.round(h.x - 19), dy = h.y - 1;
     var staff = id === 'ded' && k.hold && !o.hold;
@@ -3738,8 +3743,6 @@ if (typeof module !== 'undefined') module.exports = DG;
     if (k.scarf) rows = scarfW(rows, k.scarf[0], k.scarf[1], k);
     if (k.body === 'snow') rows = rows.map(function (r) { return r.replace(/[LHGDNnPE]/g, function (c) { return SNOW[c]; }); });
     var g = []; for (var i = 0; i < 28; i++) { g.push([]); for (var j = 0; j < 28; j++) g[i].push('.'); }
-    // The staff stands behind the tail. Keep the original folded wing in every frame.
-    if (staff && o.only !== 'base') put({ x: 0, y: k.hold.y, rows: k.hold.rows.split('|') }, 0, 0);
     if (o.only !== 'parts') rows.forEach(function (r, y) { for (var x = 0; x < 28; x++) if (r[x] && r[x] !== '.') g[y + TOPR][x] = r[x]; });
     function put(p, ox, oy) { p.rows.forEach(function (r, y) { for (var x = 0; x < r.length; x++) { var X = p.x + x + ox, Y = p.y + y + TOPR + oy; if (r[x] !== '.' && X >= 0 && X < 28 && Y >= 0 && Y < 28) g[Y][X] = r[x]; } }); }
     if (o.only !== 'base') {
@@ -3758,6 +3761,20 @@ if (typeof module !== 'undefined') module.exports = DG;
       }
       if (k.anim && ANIMFX[k.anim]) ANIMFX[k.anim](g, o.ph == null ? 4 : o.ph, dx, dy);
     }
+    if (staff) {
+      // Mirror the folded wing behind the chest. The staff remains in front of its edge.
+      var bird = g, lift = o.raise || 0;
+      g = [];
+      for (var line = 0; line < 28 + lift; line++) g.push(new Array(29).join('.').split(''));
+      if (o.only !== 'parts') farWing.forEach(function (row, j) {
+        for (var i = 0; i < row.length; i++) if (row[i] !== '.')
+          g[17 + j + lift - Math.round(lift * Math.max(0, 1 - i / 10))][26 - i] = row[i];
+      });
+      if (o.only !== 'base') put({ x: k.hold.x, y: k.hold.y, rows: k.hold.rows.split('|') }, 0, 0);
+      bird.forEach(function (row, y) {
+        for (var x = 2; x < row.length; x++) if (row[x] !== '.') g[y + lift][x - 2] = row[x];
+      });
+    }
     return (CMP[key] = g.map(function (r) { return r.join(''); }));
   }
   function blitW(c, rows, x0, y0, flip) {
@@ -3768,13 +3785,24 @@ if (typeof module !== 'undefined') module.exports = DG;
   var PFC = {};
   function petFrame(name, flipped) {
     var id = wearId(), ph = animPh(id), key = name + '/' + id + '/' + (flipped ? 1 : 0) + '/' + (P.hatOn ? 1 : 0) + '/' + ph;
+    var lift = petLift(id);
+    key += '/' + lift;
+    if (cv.height !== 28 + lift) {
+      cv.height = 28 + lift;
+      cv.style.height = cv.height * S + 'px';
+      cv.style.marginTop = -(TOPR + lift) * S + 'px';
+    }
     if (PFC[key]) return PFC[key];
-    var c = document.createElement('canvas'); c.width = 28; c.height = 28;
+    var c = document.createElement('canvas'); c.width = 28; c.height = 28 + lift;
     if (!id || BIRD.indexOf(name) < 0 || !PET_FR[name]) c.getContext('2d').drawImage(FR[name], 0, TOPR);
-    else blitW(c.getContext('2d'), compose(name, id, { flip: flipped, only: P.hatOn ? 'base' : '', ph: ph }), 0, 0);
+    else blitW(c.getContext('2d'), compose(name, id, { raise: lift, flip: flipped, only: P.hatOn ? 'base' : '', ph: ph }), 0, 0);
     return (PFC[key] = c);
   }
-  function skinKey() { var id = wearId(); return id + (P.hatOn ? 'h' : '') + animPh(id); }
+  function petLift(id) {
+    if (id !== 'ded' || P.hatOn || staffMotion.matches) return 0;
+    return P.mode === 'walk' ? 1 : staffLift;
+  }
+  function skinKey() { var id = wearId(); return id + (P.hatOn ? 'h' : '') + animPh(id) + '/' + petLift(id); }
   // фаза анимации образа (дудочка и конфетти Тусовщика); при «меньше движения» – застывший кадр
   function animPh(id) { var k = skinOf(id); return k && k.anim && !reduce ? Math.floor(Date.now() / 150) % 24 : ''; }
 
@@ -3864,7 +3892,7 @@ if (typeof module !== 'undefined') module.exports = DG;
   var DIM = { x: 0, y: GROUND - 19 - TOPR, frame: 'stand', lift: 0, hold: null, item: null };
   var GO = { on: false, x: -44, face: 1, frame: 'gStand', wing: null, item: null, iy: 0 };
   var SM = { on: false }, FLY = null;
-  var DR = { on: false }, props = [], parts = [], cream = 0, squish = 0, cherry = null, spray = 0, busyW = false, nowW = 0, glow = 0;
+  var DR = { on: false }, props = [], parts = [], cream = 0, squish = 0, cherry = null, spray = 0, busyW = false, nowW = 0;
   var queue = [], cur = null, curT = 0, lastW = 0, wRaf = 0;
   function dX(x) { return DIM.x + 27 - x; }
   function dY(y) { return DIM.y + TOPR + y - DIM.lift; }
@@ -3897,7 +3925,6 @@ if (typeof module !== 'undefined') module.exports = DG;
     if (cream) { var cb = SP.cream[cream - 1]; if (squish) cb = cb.slice(1); blitW(sg, cb, DIM.x - 2, dY(5) - cb.length + 1); }
     if (FLY) blitW(sg, FLY.rows, Math.round(FLY.x), Math.round(FLY.y));
     if (cherry) blitW(sg, Math.floor(nowW / 110) % 2 ? SP.cherry : SP.cherryB, Math.round(cherry.x), Math.round(cherry.y));
-    if (glow) { var gx2 = dX(2), gy2 = dY(-6); sg.fillStyle = ['#c9cfee', '#ffffff', '#9fe7ff'][Math.floor(nowW / 90) % 3]; [[-2, 0], [2, 0], [0, -2], [0, 2], [-1, -1], [1, 1], [1, -1], [-1, 1]].forEach(function (d) { sg.fillRect(gx2 + d[0], gy2 + d[1], 1, 1); }); }
     parts.forEach(function (p) {
       sg.globalAlpha = Math.max(0, Math.min(1, p.life / p.max * 1.5));
       if (p.rows) blitW(sg, p.rows, Math.round(p.x), Math.round(p.y)); else { sg.fillStyle = p.c; sg.fillRect(Math.round(p.x), Math.round(p.y), 1, 1); }
@@ -3934,7 +3961,7 @@ if (typeof module !== 'undefined') module.exports = DG;
     }
   }
   function endW() {
-    busyW = false; DIM.hold = null; DIM.item = null; DR.on = false; SM = { on: false }; FLY = null; cream = 0; squish = 0; cherry = null; spray = 0; glow = 0; GO.on = false;
+    busyW = false; DIM.hold = null; DIM.item = null; DR.on = false; SM = { on: false }; FLY = null; cream = 0; squish = 0; cherry = null; spray = 0; GO.on = false;
     bubD.classList.remove('on'); bubG.classList.remove('on');
     setTimeout(function () { if (!busyW) { props = []; renderW(); stg.hidden = !WINTER; } }, 6000);
     bird.style.visibility = ''; drawn = ''; P.face = -1;
@@ -3982,8 +4009,6 @@ if (typeof module !== 'undefined') module.exports = DG;
   function heartW(x, y) { parts.push({ rows: PET_FR.heart.split('|'), x: x, y: y, vy: -.25, life: 1400, max: 1400 }); }
   function sparks(x, y, n, cols) { for (var i = 0; i < n; i++) parts.push({ x: x, y: y, vx: (Math.random() - .5) * 1.6, vy: -Math.random() * 1.4, g: .06, c: pick(cols), life: 300 + Math.random() * 500, max: 800 }); }
   function stars(x, y, n) { for (var i = 0; i < n; i++) { var a = i / n * 6.283; parts.push({ rows: SP.star, x: x - 1, y: y - 1, vx: Math.cos(a) * 1.1, vy: Math.sin(a) * 1.1 - .3, g: .03, life: 700, max: 700 }); } }
-  function boom(x, y, cols) { for (var i = 0; i < 26; i++) { var a = i / 26 * 6.283, v = .9 + Math.random() * .5; parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: .025, c: pick(cols), life: 900 + Math.random() * 400, max: 1300 }); } }
-  function goldRain() { for (var i = 0; i < 90; i++) parts.push({ x: Math.random() * SWL, y: -Math.random() * 40, vx: 0, vy: .25 + Math.random() * .5, c: pick(['#ffd23f', '#ffffff', '#9fe7ff']), life: 2600 + Math.random() * 1200, max: 3800 }); }
   function lay(item) {
     return [
       st(260, function () { GO.wing = 'place'; }, function (p) { GO.iy = 31 + 6 * p; }),
@@ -4017,7 +4042,7 @@ if (typeof module !== 'undefined') module.exports = DG;
       st(120, function () { DR.newY = 0; stars(cx, cy - 4, 10); sparks(cx, cy - 8, 12, ['#ffd23f', '#ffffff']); }, function (p) { DIM.lift = Math.round(2 * Math.sin(p * 3.14)); }),
       st(10, function () { DR.on = false; DIM.lift = 0; }),
       dsay(pick((skinOf(id) || PLAIN).lines[WT.k] || ['']), 3600), waitW(500)
-    ].concat(id === 'ded' ? staffMagic() : id === 'mandarin' ? juggleL() : []);
+    ].concat(id === 'mandarin' ? juggleL() : []);
   }
   // код «сливки67»: Гусь приносит баллончик и угощает Димусю – сливки башенкой прямо на клюв, сверху падает вишенка; в финале – жест «шесть-семь»
   function slivki() {
@@ -4053,14 +4078,104 @@ if (typeof module !== 'undefined') module.exports = DG;
       dsay(WT.cream4, 4200), waitW(1200)
     ];
   }
-  function staffMagic() {
-    return [
-      st(400, function () { glow = 1; DIM.frame = 'stand'; }, function (p) { DIM.lift = Math.round(2 * p); }),
-      st(900, null, function () { if (Math.random() < .6) parts.push({ orbit: 1, cx: dX(2), cy: dY(-6), rx: 3 + Math.random() * 3, ry: 2, a: Math.random() * 6.283, w: .02, vy: -.35, x: 0, y: 0, c: pick(['#ffffff', '#9fe7ff', '#ffd23f']), life: 900, max: 900 }); }),
-      st(350, function () { boom(DIM.x - 40, 12, ['#ffd23f', '#ffffff']); }), st(350, function () { boom(DIM.x - 6, 6, ['#9fe7ff', '#ffffff']); }), st(500, function () { boom(DIM.x - 22, 20, ['#ff4724', '#ffd23f']); }),
-      st(10, function () { goldRain(); DIM.lift = 0; }),
-      dsay(WT.staff, 4200), st(1800, null, function (p) { if (p > .9) glow = 0; })
-    ];
+  // The main pet loop already pauses in hidden tabs. Only count time in the active outfit.
+  var staffLines = WT.k === 'ru' ? ['Счастья тебе, крепкого здоровья и успехов в учёбе!','С Новым 2027 годом! Пусть всё задуманное сбудется.','Желаю сдать сессию с первого раза! Курлык!','Удачи тебе в новом году! Курлык!'] : [
+    'Wishing you happiness, good health and success in your studies!',
+    'Happy New Year! May all your wishes come true in 2027.',
+    'May you pass every exam on your first try! Coo!',
+    'Good luck in the new year! Coo!'
+  ];
+  var staffMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  var staffWait = 45, staffTime = -1, staffLift = 0, staffFace = 1, staffLine = 0;
+  var staffGreeting = '', staffCalendar = document.getElementById('dekabr');
+  function staffInWay() {
+    if (staffCalendar && !staffCalendar.hidden) {
+      var box = staffCalendar.getBoundingClientRect();
+      if (box.bottom > VH - 33 * S - 150 && box.top < VH - groundH()) return true;
+    }
+    return !!document.querySelector('.av-ov.on, #lb:not([hidden]), dialog[open], [aria-modal="true"][aria-hidden="false"]');
+  }
+  function clearStaffGreeting() {
+    if (!say.hidden && sayTxt.textContent === staffGreeting) hideSay();
+    staffGreeting = '';
+    say.style.translate = say.style.pointerEvents = sayX.style.pointerEvents = '';
+  }
+  function staffBlocked() {
+    return busyW || G.mode !== 'off' || P.at !== 'ground' || P.hatOn || P.carry || P.listen ||
+      P.hop > 0 || !say.hidden || seeds.length || (P.mode !== 'idle' && (P.mode !== 'walk' || P.onArrive)) ||
+      staffInWay();
+  }
+  function finishStaff() {
+    staffTime = -1; staffLift = 0;
+    if (!busyW) renderW();
+  }
+  function staffTick(dt) {
+    var active = NY && wearId() === 'ded' && !mem.hidden && !staffMotion.matches;
+    if (staffGreeting && (!active || say.hidden || sayTxt.textContent !== staffGreeting || staffInWay())) clearStaffGreeting();
+    if (!active) {
+      staffWait = 45;
+      if (staffTime >= 0) finishStaff();
+      return;
+    }
+    staffWait -= dt;
+    if (staffTime < 0 && staffWait > 0) return;
+    if (staffBlocked()) {
+      if (staffTime >= 0) finishStaff();
+      if (staffWait <= 0) staffWait = .5;
+      return;
+    }
+    if (staffTime < 0) {
+      staffTime = 0; staffWait = 45; staffFace = P.face;
+      idle(2.5);
+    }
+    staffTime += dt;
+    var u = staffTime - .85;
+    P.face = staffFace;
+    P.frame = u >= 0 && u < .15 ? 'blink' : 'stand';
+    // The feet stay planted. Lift the staff once, then accelerate it back to the snow.
+    staffLift = u < -.3 ? Math.round(3 - 2 * Math.cos(Math.PI * staffTime / .55)) :
+                u < 0 ? Math.round(5 * (1 - Math.pow((u + .3) / .3, 2))) : 0;
+    if (u >= 1.27) {
+      finishStaff();
+      staffGreeting = staffLines[staffLine++ % staffLines.length];
+      speak(staffGreeting, null, 3600);
+      // Keep the tip clear and let clicks through, apart from the close button.
+      say.style.translate = '0 ' + (-TOPR * S) + 'px';
+      say.style.pointerEvents = 'none';
+      sayX.style.pointerEvents = 'auto';
+    } else if (u >= 0) {
+      renderW();
+      staffShow(u);
+    }
+  }
+  // Draw only on the existing, pointer-transparent snow layer.
+  function staffShow(u) {
+    var foot = Math.round(P.x / S) - PADX + (staffFace > 0 ? 25 : 2);
+    function burst(x, y, age, radius, color) {
+      if (age < 0 || age > 1.3) return;
+      x = clamp(x, radius + 1, SWL - radius - 2);
+      for (var i = 0; i < 26; i++) {
+        var angle = i * Math.PI / 13 + .12, r = radius * (i % 2 ? .64 : 1);
+        for (var j = 0; j < 4; j++) {
+          var t = age - j * .034;
+          if (t < 0) break;
+          var d = r * (1 - Math.exp(-3.2 * t));
+          sg.globalAlpha = Math.min(1, (1.3 - t) * (1 - j * .22), (1.27 - u) * 4);
+          sg.fillStyle = j || i % 3 === 0 ? color : '#fffbe9';
+          sg.fillRect(Math.round(x + Math.cos(angle) * d), Math.round(y + Math.sin(angle) * d + 6 * t * t), 1, 1);
+        }
+      }
+    }
+    if (u < .42) {
+      sg.fillStyle = '#ffd551'; sg.globalAlpha = 1 - u / .42;
+      for (var sign = -1; sign <= 1; sign += 2)
+        sg.fillRect(foot + sign * Math.round(20 * u), GROUND - Math.round(4 * Math.sin(u * 7)), 2, 1);
+    }
+    var side = foot > SWL / 2 ? -1 : 1;
+    burst(foot, 17, u - .05, 14, '#ffd551');
+    burst(foot + side * 43, 21, u - .28, 12, '#7ce9fe');
+    burst(foot + side * 22, 11, u - .46, 10, '#ff867a');
+    sg.globalAlpha = 1;
   }
   function juggleL() {
     var S3 = [];
@@ -4231,7 +4346,7 @@ if (typeof module !== 'undefined') module.exports = DG;
     skins: WSK,
     store: ADVS.dev ? ADVS : null,   // доступ к записи прогресса – только при локальной проверке
     // только для локальной проверки сценок
-    scene: function (n) { var f = { tree: gooseTree, spark: gooseSpark, gift: gooseGift, snow: gooseSnow, jug: juggleL, staff: staffMagic }[n]; return ADVS.dev && f ? playW(f(), n !== 'jug' && n !== 'staff') : false; },
+    scene: function (n) { if (n === 'staff') { if (!ADVS.dev || wearId() !== 'ded' || staffTime >= 0 || staffMotion.matches) return false; staffWait = 0; return true; } var f = { tree: gooseTree, spark: gooseSpark, gift: gooseGift, snow: gooseSnow, jug: juggleL }[n]; return ADVS.dev && f ? playW(f(), n !== 'jug') : false; },
     state: function () { var r = sg.canvas.getBoundingClientRect(), k = r.width / sg.canvas.width; return { busy: busyW, mode: P.mode, at: P.at, x: Math.round(P.x / S) - PADX, swl: SWL, sm: SM && SM.on ? { x: r.left + (SM.x + .5) * k, y: r.top + GROUND * k, k: k } : null }; }
   };
   window.SSPET = WINTER_API;
@@ -4277,7 +4392,7 @@ if (typeof module !== 'undefined') module.exports = DG;
   }, 90000 + Math.random() * 90000);
   if (WINTER) setInterval(function () {
     var w = wearId();
-    if ((w === 'ded' || w === 'mandarin') && P.mode === 'idle' && say.hidden && !document.hidden && Math.random() < .3) playW(w === 'ded' ? staffMagic() : juggleL());
+    if (w === 'mandarin' && P.mode === 'idle' && say.hidden && !document.hidden && Math.random() < .3) playW(juggleL());
   }, 70000);
   (function () { var m = /[?&]goose=(tree|spark|gift|snow)/.exec(location.search); if (m) setTimeout(function () { playW({ tree: gooseTree, spark: gooseSpark, gift: gooseGift, snow: gooseSnow }[m[1]](), true); }, 9000); })();
   addEventListener('resize', function () { stageSize(); });
